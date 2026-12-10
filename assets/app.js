@@ -28,7 +28,7 @@
     clear() { try { Object.keys(localStorage).filter((k) => k.startsWith(KEY)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ } },
   };
 
-  let SEED = { talent: [], projects: [], accounts: [], proposals: [] };
+  let SEED = { talent: [], projects: [], accounts: [], proposals: [], categories: [], packages: [], offers: [] };
 
   const db = {
     talent() { return SEED.talent.concat(ls.get("talent", [])); },
@@ -59,7 +59,7 @@
 
   const routes = {
     "": home, talent: talentRoute, projects: projectsRoute, post: postProject, client: clientDash, engineer: engineerDash,
-    signup: signup, signin: signin, pricing: pricing, how: how, contact: contact,
+    signup: signup, signin: signin, pricing: pricing, how: how, contact: contact, services: servicesRoute, apply: apply,
   };
 
   function render() {
@@ -148,21 +148,28 @@
     const recent = db.projects().filter((p) => p.status === "open").slice(0, 3);
     return { title: "Hire vetted forward-deployed AI engineers", html: `
     <section class="hero"><div class="wrap">
-      <div class="eyebrow">The marketplace for forward-deployed engineers</div>
-      <h1 style="max-width:820px;margin:12px 0 16px">Stop piloting AI. Hire an engineer who ships it into production.</h1>
-      <p class="lede">Forwardline connects companies with senior, AI-native engineers who build on your stack and hand over systems your people actually use. Browse vetted talent, post a project, and get proposals in 48 hours.</p>
+      <div class="eyebrow">The marketplace for forward-deployed AI engineers</div>
+      <h1 style="max-width:820px;margin:12px 0 16px">Hire AI engineers who ship</h1>
+      <p class="lede">Senior, vetted engineers who build AI into production on your stack, in weeks. Browse talent, buy a fixed-price package, or post a project and get proposals in 48 hours.</p>
       <div class="tabs" role="tablist"><button class="on" data-tab="talent" role="tab" aria-selected="true">Find talent</button><button data-tab="projects" role="tab" aria-selected="false">Find work</button></div>
-      <form class="search" id="heroSearch" role="search"><label class="sr" for="hq">Search</label><input id="hq" name="q" placeholder="Try “support copilot” or “invoice extraction”"><button class="btn" type="submit">Search</button></form>
-      <div class="popular">Popular: ${["LLM agents", "RAG", "Document AI", "Salesforce", "Evals"].map((s) => `<a href="#/talent?skill=${encodeURIComponent(s)}">${esc(s)}</a>`).join("")}</div>
-      <div class="proof">
-        <div><b>14 days</b>to the first workflow live</div><div><b>Top 4%</b>of applicants pass vetting</div>
-        <div><b>48 hours</b>to your first proposals</div><div><b>You own it</b>code, prompts, docs, handover</div>
-      </div>
+      <form class="search big" id="heroSearch" role="search"><label class="sr" for="hq">What do you want to automate?</label><input id="hq" name="q" placeholder="What do you want to automate?"><button class="btn" type="submit">Search</button></form>
+      <div class="pills" aria-label="Popular searches"><span class="muted small">Popular:</span>${["Invoice extraction", "Support copilot", "Sales research", "Weekly reporting", "Slack assistant", "Contract review"].map((s) => `<a class="pill" href="#/talent?q=${encodeURIComponent(s.split(" ")[0])}">${esc(s)}</a>`).join("")}</div>
+    </div></section>
+
+    <section class="trust" aria-label="Why Forwardline"><div class="wrap grid g3">
+      <div class="row" style="flex-wrap:nowrap"><span class="num" aria-hidden="true">↺</span><div><b>Money-back guarantee</b><div class="small muted">If nothing ships in the sprint, you get your money back.</div></div></div>
+      <div class="row" style="flex-wrap:nowrap"><span class="num" aria-hidden="true">✓</span><div><b>Vetted bench</b><div class="small muted">Every engineer passes a hands-on build test.</div></div></div>
+      <div class="row" style="flex-wrap:nowrap"><span class="num" aria-hidden="true">$</span><div><b>Paid by milestone</b><div class="small muted">Release payment as each piece goes live.</div></div></div>
     </div></section>
 
     <section class="section"><div class="wrap">
-      <div class="page-head"><div><h2>Browse by specialty</h2><p class="muted">Every engineer has shipped AI in production. Pick the kind of work you need.</p></div><a href="#/talent">See all talent →</a></div>
-      <div class="grid g4">${CATS.map(([k, d]) => `<a class="cat" href="#/talent?q=${encodeURIComponent(k)}"><b>${esc(k)}</b><span>${esc(d)}</span></a>`).join("")}</div>
+      <div class="page-head"><div><h2>Browse by category</h2><p class="muted">Every engineer has shipped AI in production. Pick the kind of work you need.</p></div><a href="#/talent">See all talent →</a></div>
+      <div class="grid g4">${SEED.categories.map((c) => `<a class="cat" href="#/talent?cat=${encodeURIComponent(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.blurb)}</span><span class="small" style="display:block;margin-top:6px;color:var(--brand)">${db.talent().filter((t) => (t.categories || []).includes(c.id)).length} engineers</span></a>`).join("")}</div>
+    </div></section>
+
+    <section class="section soft"><div class="wrap">
+      <div class="page-head"><div><h2>Fixed-price packages</h2><p class="muted">Scoped by the engineers who build them. Pick a tier and start.</p></div><a href="#/services">All services →</a></div>
+      <div class="grid g3">${SEED.packages.slice(0, 3).map(packageCard).join("")}</div>
     </div></section>
 
     <section class="section soft"><div class="wrap">
@@ -173,9 +180,9 @@
     <section class="section"><div class="wrap">
       <div class="grid g2" style="gap:40px;align-items:center">
         <div><h2>Three ways to start</h2><p class="muted" style="margin:10px 0 18px">Start small with a fixed-price sprint. Keep going with an AI Chief of Staff, or embed an engineer full time. Same vetted engineers across all three.</p>
-          <div class="row"><a class="btn" href="#/post">Post a project</a><a class="btn ghost" href="#/pricing">See the offers</a></div></div>
+          <div class="row"><a class="btn" href="#/post">Post a project</a><a class="btn ghost" href="#/services">See all services</a></div></div>
         <div class="stack">
-          <div class="card row between"><div><b>AI Transformation Sprint</b><div class="small muted">2 weeks, first workflow live</div></div><b>$6,500</b></div>
+          <div class="card row between"><div><b>AI Transformation Sprint</b><div class="small muted">14 days, first workflow live, money back if nothing ships</div></div><div style="text-align:right"><b>$4,900</b><div class="small muted">founding price, then $6,500</div></div></div>
           <div class="card row between"><div><b>AI Chief of Staff</b><div class="small muted">Fractional, about 1.5 days a week</div></div><b>$4,500/mo</b></div>
           <div class="card row between"><div><b>Embedded FDE</b><div class="small muted">Full time inside your team</div></div><b>From $12k/mo</b></div>
         </div>
@@ -189,7 +196,7 @@
 
     <section class="section"><div class="wrap grid g2" style="gap:24px">
       <div class="card pad-lg"><div class="eyebrow">For companies</div><h3 style="margin:8px 0">Post a brief, compare proposals, ship in weeks</h3><p class="muted small">Describe where the manual work happens. Vetted engineers send fixed-price or monthly proposals. You choose, they build on your tools.</p><a class="btn" style="margin-top:16px" href="#/post">Post a project</a></div>
-      <div class="card pad-lg"><div class="eyebrow">For engineers</div><h3 style="margin:8px 0">Join the bench, keep your rate</h3><p class="muted small">Sprint, fractional or embedded work. Your track record goes on a profile you keep, with no recruiter cut on your rate.</p><a class="btn ghost" style="margin-top:16px" href="#/signup?role=engineer">Apply as an engineer</a></div>
+      <div class="card pad-lg"><div class="eyebrow">For engineers</div><h3 style="margin:8px 0">Join the bench, keep your rate</h3><p class="muted small">Sprint, fractional or embedded work. Your track record goes on a profile you keep, with no recruiter cut on your rate.</p><a class="btn ghost" style="margin-top:16px" href="#/apply">Apply as an engineer</a></div>
     </div></section>`,
       after(m) {
         let mode = "talent";
@@ -213,7 +220,10 @@
       <div class="page-head"><div><h1 style="font-size:32px">Find forward-deployed engineers</h1><p class="muted">Every profile is vetted with a hands-on build test.</p></div></div>
       <div class="layout-side">
         <aside class="card filters" aria-label="Filters">
-          <h4 style="margin-top:0">Availability</h4>
+          <h4 style="margin-top:0">Category</h4>
+          <label class="sr" for="tcat">Category</label>
+          <select id="tcat"><option value="">All categories</option>${SEED.categories.map((c) => `<option value="${esc(c.id)}" ${q.get("cat") === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+          <h4>Availability</h4>
           <label class="opt"><input type="checkbox" name="now"> Available now</label>
           <h4>Commitment</h4>
           <label class="opt"><input type="radio" name="commit" value="" checked> Any</label>
@@ -239,9 +249,9 @@
         const apply = () => {
           const text = $("#tq").value.trim().toLowerCase();
           const now = $("[name=now]", m).checked, commit = $("[name=commit]:checked", m).value;
-          const max = Number($("#maxrate").value) || Infinity, skill = $("#skill").value;
+          const max = Number($("#maxrate").value) || Infinity, skill = $("#skill").value, cat = $("#tcat").value;
           let list = all.filter((t) => (!text || [t.name, t.title, t.bio, t.location].concat(t.skills).join(" ").toLowerCase().includes(text))
-            && (!now || /now/i.test(t.availability)) && (!commit || t.commitment === commit) && t.rate <= max && (!skill || t.skills.includes(skill)));
+            && (!now || /now/i.test(t.availability)) && (!commit || t.commitment === commit) && t.rate <= max && (!skill || t.skills.includes(skill)) && (!cat || (t.categories || []).includes(cat)));
           const s = $("#tSort").value;
           if (s === "rating") list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
           if (s === "low") list.sort((a, b) => a.rate - b.rate);
@@ -251,7 +261,7 @@
         };
         $("#tSearch").addEventListener("submit", (e) => { e.preventDefault(); apply(); });
         $$("input,select", m).forEach((el) => el.addEventListener(el.type === "search" ? "input" : "change", apply));
-        $("#clearF").addEventListener("click", () => { $("[name=now]", m).checked = false; $("[name=commit][value='']", m).checked = true; $("#maxrate").value = ""; $("#skill").value = ""; $("#tq").value = ""; apply(); });
+        $("#clearF").addEventListener("click", () => { $("[name=now]", m).checked = false; $("[name=commit][value='']", m).checked = true; $("#maxrate").value = ""; $("#skill").value = ""; $("#tcat").value = ""; $("#tq").value = ""; apply(); });
         apply();
       } };
   }
@@ -291,13 +301,34 @@
             <div class="stack" style="margin-top:16px">
               ${myOpen.length ? `<label class="field">Invite to a project<select id="invSel">${myOpen.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("")}</select></label><button class="btn" data-action="invite" data-id="${esc(t.id)}">Send invite</button>`
                 : `<a class="btn" href="#/post">Post a project to invite ${esc(t.name.split(" ")[0])}</a>`}
-              <a class="btn ghost" href="#/contact?interest=embedded-fde">Ask Forwardline about ${esc(t.name.split(" ")[0])}</a>
+              <a class="btn ghost" href="#/contact?interest=embedded-fde&about=${encodeURIComponent(t.name)}">Book a 20-min call</a>
+              <button class="btn ghost" type="button" data-action="message">Message ${esc(t.name.split(" ")[0])}</button>
             </div>
           </div>
         </aside>
       </div>
-    </div>`,
+    </div>
+    <dialog id="msgDlg" aria-labelledby="msgTitle"><form method="dialog" class="stack" id="msgForm" novalidate>
+      <h3 id="msgTitle">Message ${esc(t.name)}</h3>
+      <p class="small muted">Demo: messages are saved in this browser only and not delivered.</p>
+      <div class="list" id="msgThread" style="max-height:200px;overflow:auto"></div>
+      <label class="field">Your message<textarea name="body" required maxlength="2000" placeholder="Hi ${esc(t.name.split(" ")[0])}, we're looking for help with…"></textarea></label>
+      <div class="err" id="msgErr" role="alert"></div>
+      <div class="row between"><button class="btn plain" value="cancel" type="button" id="msgClose">Close</button><button class="btn" type="submit">Send message</button></div>
+    </form></dialog>`,
       after(m) {
+        const dlg = $("#msgDlg", m), thread = () => ls.get("messages", []).filter((x) => x.to === t.id);
+        const paintThread = () => { const th = thread(); $("#msgThread").innerHTML = th.map((x) => `<div class="small"><b>${esc(x.from)}</b> <span class="muted">${isoAgo(x.at)}</span><div>${esc(x.body)}</div></div>`).join(""); };
+        $("[data-action=message]", m).addEventListener("click", () => { paintThread(); $("#msgErr").textContent = ""; dlg.showModal(); $("#msgForm").body.focus(); });
+        $("#msgClose").addEventListener("click", () => dlg.close());
+        $("#msgForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const body = e.target.body.value.trim();
+          if (body.length < 2) { $("#msgErr").textContent = "Write a message first."; return; }
+          const me = db.session();
+          ls.set("messages", ls.get("messages", []).concat({ to: t.id, from: me ? me.name : "You (guest)", body, at: new Date().toISOString() }));
+          e.target.reset(); paintThread(); toast("Message saved (demo, not delivered).");
+        });
         const b = $("[data-action=invite]", m);
         if (b) b.addEventListener("click", () => {
           const pid = $("#invSel").value, inv = ls.get("invites", []);
@@ -451,6 +482,7 @@
     return { title: "Post a project", html: `
     <div class="wrap page" style="max-width:760px">
       <p class="small muted">Post a project</p>
+      ${draft.fromPackage ? `<div class="card" style="background:var(--bg-tint);margin-bottom:16px"><b>Prefilled from “${esc(draft.fromPackage)}”.</b> <span class="small muted">Edit anything before you post.</span></div>` : ""}
       <form class="card pad-lg stack" id="wiz" novalidate>
         <div id="wizSteps"></div><div class="stack" id="wizBody"></div>
         <div class="err" id="wizErr" role="alert"></div>
@@ -482,6 +514,7 @@
           const proj = { id: uid("p"), title: draft.title.trim(), category: draft.category, engagement: draft.engagement, budgetType: draft.budgetType, budget: draft.budget, duration: draft.duration, level: draft.level,
             skills: draft.skills.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 8), description: draft.description.trim(),
             clientId: u.id, clientName: u.company || u.name, clientLocation: u.location || "Remote", postedDaysAgo: 0, proposals: 0, status: "open", createdAt: new Date().toISOString() };
+          if (draft.packageId) { proj.packageId = draft.packageId; proj.tier = draft.tier; proj.engineerInvited = draft.engineerId; const inv = ls.get("invites", []); if (draft.engineerId) { inv.push({ projectId: proj.id, engineerId: draft.engineerId, at: new Date().toISOString() }); ls.set("invites", inv); } }
           ls.set("projects", [proj].concat(ls.get("projects", []))); ls.set("draft", {});
           toast("Project posted. Engineers can now send proposals.");
           go("#/projects/" + proj.id);
@@ -659,9 +692,9 @@
     <div class="wrap page">
       <div style="text-align:center;max-width:680px;margin:0 auto 32px"><div class="eyebrow">Offers</div><h1 style="font-size:36px;margin:8px 0">Three ways to start</h1><p class="muted">Start small with a fixed-price sprint. Keep going with an AI Chief of Staff, or embed an engineer full time. Same vetted engineers across all three.</p></div>
       <div class="grid g3">
-        <div class="card pad-lg offer hl"><span class="badge">Most popular start</span><h3 style="margin-top:10px">AI Transformation Sprint</h3><div class="price"><b>$6,500</b> fixed · 2 weeks</div>
+        <div class="card pad-lg offer hl"><span class="badge">Most popular start</span><h3 style="margin-top:10px">AI Transformation Sprint</h3><div class="price"><b>$6,500</b> fixed · 14 days<div class="small"><span class="badge ok">Founding price $4,900</span></div></div>
           <ul><li>Day 1–3: map your workflows and rank them by hours saved and risk</li><li>Day 4–12: build the top one into production on your tools</li><li>Day 13–14: handover, training, a 90-day AI roadmap</li><li>Money back if nothing ships</li></ul>
-          <a class="btn" href="#/post">Start a sprint</a></div>
+          <a class="btn" href="#/services/sprint">Start a sprint</a></div>
         <div class="card pad-lg offer"><span class="badge grey">Ongoing</span><h3 style="margin-top:10px">AI Chief of Staff</h3><div class="price"><b>$4,500</b> / month · fractional</div>
           <ul><li>A senior FDE runs AI across your company, about 1.5 days a week</li><li>Agents for inbox, reporting, sales ops, support and hiring</li><li>Weekly ship log and an hours-saved scorecard</li><li>Tool choices, security and team training included</li></ul>
           <a class="btn ghost" href="#/contact?interest=chief-of-staff">Get an AI Chief of Staff</a></div>
@@ -687,7 +720,7 @@
       <h2 style="margin-top:56px">What engineers ship</h2><p class="muted" style="margin-bottom:16px">A few things clients usually ask for first.</p>
       <div class="grid g3">${uses.map(([h, p]) => `<div class="card"><b>${esc(h)}</b><p class="small muted" style="margin-top:4px">${esc(p)}</p></div>`).join("")}</div>
       <div class="grid g2" style="margin-top:56px;gap:40px">
-        <div><h2>For engineers</h2><p class="muted" style="margin:8px 0 16px">Independent, senior and AI-native? Join the Forwardline bench. You choose sprint, fractional or embedded work. Your track record goes on a profile you keep, with no recruiter cut on your rate.</p><a class="btn" href="#/signup?role=engineer">Apply to the bench</a></div>
+        <div><h2>For engineers</h2><p class="muted" style="margin:8px 0 16px">Independent, senior and AI-native? Join the Forwardline bench. You choose sprint, fractional or embedded work. Your track record goes on a profile you keep, with no recruiter cut on your rate.</p><a class="btn" href="#/apply">Apply to the bench</a></div>
         <div class="faq">
           <details><summary>Who are the engineers?</summary><p>Senior engineers who've owned AI systems in production, most from startups, consultancies and forward-deployed teams. Each passes a hands-on test: a messy brief, real APIs, working software by the end.</p></details>
           <details><summary>Is our data safe?</summary><p>Work happens in your accounts and on your infrastructure, under NDA. We use enterprise model APIs that don't train on your data, and we can work with self-hosted models.</p></details>
@@ -735,6 +768,201 @@
       } };
   }
 
+  // ---------- services catalogue ----------
+  const catName = (id) => (SEED.categories.find((c) => c.id === id) || {}).name || id;
+  function packageCard(k) {
+    const t = db.talentById(k.engineerId), from = Math.min.apply(null, k.tiers.map((x) => x.price));
+    return `<article class="card hover" style="display:flex;flex-direction:column">
+      <div class="small muted">${esc(catName(k.category))}</div>
+      <h3 style="margin:4px 0 6px"><a href="#/services/${esc(k.id)}">${esc(k.title)}</a></h3>
+      <p class="small" style="flex:1">${esc(k.summary)}</p>
+      ${t ? `<div class="row small" style="margin:12px 0">${av(t.name, t.color, "sm")}<span>${esc(t.name)}</span>${t.rating ? `<span class="stars">★ ${t.rating.toFixed(1)}</span>` : ""}</div>` : ""}
+      <div class="row between"><span class="small muted">From <b style="color:var(--ink);font-size:18px">${money(from)}</b></span><a class="btn ghost sm" href="#/services/${esc(k.id)}">See tiers</a></div>
+    </article>`;
+  }
+  function servicesRoute(rest) { return rest[0] ? serviceDetail(rest[0]) : servicesList(); }
+  function servicesList() {
+    const o = SEED.offers;
+    return { title: "Services", html: `
+    <div class="wrap page">
+      <div class="page-head"><div><div class="eyebrow">Services</div><h1 style="font-size:34px;margin-top:6px">Buy AI work at a fixed price</h1><p class="muted">Start with a core offer, or pick a package scoped by the engineer who builds it.</p></div></div>
+      <h2 style="font-size:22px;margin-bottom:12px">Core offers</h2>
+      <div class="grid g3">${o.map((x, i) => `<div class="card pad-lg offer ${i === 0 ? "hl" : ""}">
+        ${i === 0 ? `<span class="badge">Most popular start</span>` : `<span class="badge grey">${i === 1 ? "Ongoing" : "Full time"}</span>`}
+        <h3 style="margin-top:10px">${esc(x.title)}</h3>
+        <div class="price">${x.founding ? `<b>${esc(x.founding)}</b> <span class="small muted">founding price · regular ${esc(x.price)}</span>` : `<b>${esc(x.price)}</b>`}<div class="small muted">${esc(x.term)}</div></div>
+        <ul>${x.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>
+        <a class="btn ${i === 0 ? "" : "ghost"}" href="#/services/${esc(x.id)}">${i === 0 ? "Start a sprint" : "See details"}</a></div>`).join("")}</div>
+      <div class="page-head" style="margin-top:48px"><div><h2 style="font-size:22px">Engineer packages</h2><p class="muted small">Each comes in Basic, Standard and Premium.</p></div>
+        <label class="small muted row" style="gap:6px">Category <select id="svcCat" style="width:auto;padding:6px 8px"><option value="">All</option>${SEED.categories.filter((c) => SEED.packages.some((k) => k.category === c.id)).map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></label></div>
+      <div class="grid g3" id="svcList"></div>
+    </div>`,
+      after() {
+        const paint = () => { const c = $("#svcCat").value; $("#svcList").innerHTML = SEED.packages.filter((k) => !c || k.category === c).map(packageCard).join(""); };
+        $("#svcCat").addEventListener("change", paint); paint();
+      } };
+  }
+  function startFromService(draft) {
+    ls.set("draft", draft);
+    const u = db.session();
+    if (!u || u.role !== "client") { toast("Log in with a client account to continue."); go("#/signin?role=client&next=" + encodeURIComponent("#/post")); }
+    else go("#/post");
+  }
+  function serviceDetail(id) {
+    const offer = SEED.offers.find((x) => x.id === id);
+    if (offer) {
+      const monthly = offer.id !== "sprint";
+      return { title: offer.title, html: `
+      <div class="wrap page" style="max-width:860px">
+        <p class="small"><a href="#/services">← All services</a></p>
+        <div class="card pad-lg offer hl" style="margin-top:12px">
+          <div class="eyebrow">Core offer</div><h1 style="font-size:30px;margin:6px 0">${esc(offer.title)}</h1>
+          <div class="price">${offer.founding ? `<b>${esc(offer.founding)}</b> <span class="muted">founding price · regular ${esc(offer.price)}</span>` : `<b>${esc(offer.price)}</b>`}<div class="muted">${esc(offer.term)}</div></div>
+          <ul>${offer.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>
+          <div class="row" style="margin-top:16px"><button class="btn" id="offerGo">Continue</button><a class="btn ghost" href="#/contact?interest=${esc(offer.id)}">Book a 20-min call first</a></div>
+          <p class="small muted" style="margin-top:8px">Continue opens a project brief prefilled with this offer.</p>
+        </div>
+      </div>`,
+        after() {
+          $("#offerGo").addEventListener("click", () => startFromService({
+            title: offer.title + " for our team", category: offer.id === "chief-of-staff" ? "Strategy" : "Operations",
+            description: offer.title + " (" + offer.term + "). " + offer.points.join(". ") + ".", skills: "LLM agents, AI strategy",
+            engagement: offer.id === "sprint" ? "sprint" : offer.id === "chief-of-staff" ? "fractional" : "embedded",
+            budgetType: monthly ? "monthly" : "fixed", budget: offer.id === "sprint" ? 4900 : offer.id === "chief-of-staff" ? 4500 : 12000,
+            duration: offer.id === "sprint" ? "2 weeks" : "6+ months", level: "Expert", fromPackage: offer.title, packageId: offer.id }));
+        } };
+    }
+    const k = SEED.packages.find((x) => x.id === id);
+    if (!k) return notFound();
+    const t = db.talentById(k.engineerId);
+    return { title: k.title, html: `
+    <div class="wrap page">
+      <p class="small"><a href="#/services">← All services</a></p>
+      <div class="layout-main" style="margin-top:12px">
+        <div class="stack">
+          <div class="card pad-lg">
+            <div class="small muted">${esc(catName(k.category))}</div>
+            <h1 style="font-size:30px;margin:6px 0 10px">${esc(k.title)}</h1>
+            <p>${esc(k.summary)}</p>
+            <div style="margin-top:12px">${chips(k.skills)}</div>
+          </div>
+          <div class="grid g3" role="radiogroup" aria-label="Choose a tier">${k.tiers.map((x, i) => `<label class="card tier ${i === 1 ? "on" : ""}">
+            <input type="radio" name="tier" value="${i}" ${i === 1 ? "checked" : ""} class="sr">
+            <div class="row between"><b>${esc(x.name)}</b>${i === 1 ? `<span class="badge">Most chosen</span>` : ""}</div>
+            <div style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin:6px 0">${money(x.price)}</div>
+            <div class="small muted">${x.days}-day delivery</div>
+            <ul class="small" style="list-style:none;margin-top:10px">${x.includes.map((it) => `<li style="padding:3px 0 3px 20px;position:relative"><span style="position:absolute;left:0;color:var(--brand);font-weight:700" aria-hidden="true">✓</span>${esc(it)}</li>`).join("")}</ul>
+          </label>`).join("")}</div>
+        </div>
+        <aside class="stack">
+          <div class="card pad-lg">
+            <div class="small muted">Selected tier</div>
+            <div class="row between" style="margin:4px 0 12px"><b id="tierName"></b><b id="tierPrice" style="font-size:22px"></b></div>
+            <div class="small muted" id="tierDays"></div>
+            <button class="btn" style="width:100%;margin-top:16px" id="pkgGo">Continue</button>
+            <p class="small muted" style="margin-top:8px">Opens a project brief prefilled with this package. Nothing is charged in the demo.</p>
+          </div>
+          ${t ? `<div class="card"><div class="small muted">Built by</div><div class="row" style="margin-top:8px">${av(t.name, t.color)}<div><b><a href="#/talent/${esc(t.id)}">${esc(t.name)}</a></b><div class="small muted">${esc(t.title)}</div></div></div></div>` : ""}
+        </aside>
+      </div>
+    </div>`,
+      after(m) {
+        const sel = () => k.tiers[Number(($("[name=tier]:checked", m) || {}).value || 1)];
+        const paint = () => { const x = sel(); $("#tierName").textContent = x.name; $("#tierPrice").textContent = money(x.price); $("#tierDays").textContent = x.days + "-day delivery"; $$(".tier", m).forEach((c) => c.classList.toggle("on", c.querySelector("input").checked)); };
+        $$("[name=tier]", m).forEach((r) => r.addEventListener("change", paint)); paint();
+        $("#pkgGo").addEventListener("click", () => {
+          const x = sel();
+          startFromService({ title: k.title + " (" + x.name + ")", category: { finance: "Finance", support: "Customer support", data: "Data", sales: "Sales", knowledge: "Operations", docs: "Operations" }[k.category] || "Operations",
+            description: k.summary + "\n\nPackage: " + x.name + " tier, " + x.days + "-day delivery.\nIncludes: " + x.includes.join("; ") + ".", skills: k.skills.join(", "),
+            engagement: "sprint", budgetType: "fixed", budget: x.price, duration: x.days <= 7 ? "1 week" : x.days <= 14 ? "2 weeks" : "3 weeks", level: "Expert",
+            fromPackage: k.title + " · " + x.name, packageId: k.id, tier: x.name, engineerId: k.engineerId });
+        });
+      } };
+  }
+
+  // ---------- apply as an engineer ----------
+  function slots() {
+    const out = [], d = new Date(); d.setHours(0, 0, 0, 0);
+    while (out.length < 9) { d.setDate(d.getDate() + 1); if (d.getDay() === 0 || d.getDay() === 6) continue; [10, 14, 17].forEach((h) => { const x = new Date(d); x.setHours(h); out.push(x.toISOString()); }); }
+    return out.slice(0, 9);
+  }
+  function apply() {
+    const A = Object.assign({ name: "", email: "", location: "", headline: "", link: "", skills: "", years: "5", specialty: "ops", p1title: "", p1link: "", p1result: "", p2title: "", p2link: "", p2result: "", rate: 120, availability: "Available now", commitment: "Part time", slot: "" }, ls.get("applyDraft", {}));
+    let step = 1;
+    const labels = ["Profile", "Skills", "AI projects", "Rate", "Vetting call"];
+    const url = (v) => /^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v);
+    const fmtSlot = (iso) => new Date(iso).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const body = () => {
+      if (step === 1) return `<h2>Your profile</h2><p class="muted">Tell us who you are. Clients see your name and headline.</p>
+        <div class="grid g2"><label class="field">Full name<input type="text" name="name" autocomplete="name" value="${esc(A.name)}"></label><label class="field">Email<input type="email" name="email" autocomplete="email" value="${esc(A.email)}"></label></div>
+        <div class="grid g2"><label class="field">Location<input type="text" name="location" value="${esc(A.location)}" placeholder="City, country"></label><label class="field">LinkedIn or GitHub<input type="text" name="link" value="${esc(A.link)}" placeholder="https://"></label></div>
+        <label class="field">Headline<input type="text" name="headline" maxlength="90" value="${esc(A.headline)}" placeholder="e.g. Forward-deployed engineer · support copilots and RAG"></label>`;
+      if (step === 2) return `<h2>Skills</h2><p class="muted">What you're strongest at.</p>
+        <label class="field">Main specialty<select name="specialty">${SEED.categories.map((c) => `<option value="${esc(c.id)}" ${A.specialty === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
+        <label class="field">Skills<span class="hint">Comma separated, 3 to 10.</span><input type="text" name="skills" value="${esc(A.skills)}" placeholder="Python, RAG, Zendesk, Evaluation"></label>
+        <label class="field">Years building software<select name="years">${["2", "3", "5", "8", "10", "15"].map((y) => `<option value="${y}" ${A.years === y ? "selected" : ""}>${y}+ years</option>`).join("")}</select></label>`;
+      if (step === 3) return `<h2>AI projects you've shipped</h2><p class="muted">At least one that reached production, with a link (repo, demo, case study or write-up).</p>
+        ${[1, 2].map((n) => `<fieldset class="card stack" style="background:var(--bg-soft)"><legend class="small muted" style="padding:0 4px">Project ${n}${n === 2 ? " (optional)" : ""}</legend>
+          <label class="field">What you built<input type="text" name="p${n}title" value="${esc(A["p" + n + "title"])}" placeholder="e.g. Invoice extraction into NetSuite"></label>
+          <label class="field">Link<input type="text" name="p${n}link" value="${esc(A["p" + n + "link"])}" placeholder="https://"></label>
+          <label class="field">Result<input type="text" name="p${n}result" value="${esc(A["p" + n + "result"])}" placeholder="e.g. 1,200 invoices a month, 96% straight-through"></label></fieldset>`).join("")}`;
+      if (step === 4) return `<h2>Rate and availability</h2><p class="muted">You keep your rate. No recruiter cut.</p>
+        <div class="grid g2"><label class="field">Hourly rate (USD)<input type="number" name="rate" min="1" value="${esc(A.rate)}"></label>
+        <label class="field">Availability<select name="availability">${["Available now", "Available in 2 weeks", "Available in 1 month"].map((x) => `<option ${A.availability === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>
+        <fieldset class="grid g2" style="border:0"><legend class="field" style="margin-bottom:6px">Commitment</legend>${["Part time", "Full time"].map((x) => `<label class="choice"><input type="radio" name="commitment" value="${x}" ${A.commitment === x ? "checked" : ""}><b>${x}</b></label>`).join("")}</fieldset>`;
+      return `<h2>Book your vetting call</h2><p class="muted">30 minutes with a senior FDE, then a hands-on build test. Times are in your time zone.</p>
+        <fieldset class="grid g3" style="border:0"><legend class="sr">Pick a time</legend>${slots().map((x) => `<label class="choice" style="padding:10px"><input type="radio" name="slot" value="${x}" ${A.slot === x ? "checked" : ""}><span class="small">${esc(fmtSlot(x))}</span></label>`).join("")}</fieldset>`;
+    };
+    return { title: "Apply as an engineer", html: `
+    <div class="wrap page" style="max-width:760px">
+      <div class="eyebrow">Join the bench</div><h1 style="font-size:32px;margin:6px 0 20px">Apply as a forward-deployed engineer</h1>
+      <form class="card pad-lg stack" id="apForm" novalidate>
+        <div id="apSteps"></div><div class="stack" id="apBody"></div>
+        <div class="err" id="apErr" role="alert"></div>
+        <div class="row between"><button type="button" class="btn plain" id="apBack">Back</button><button type="submit" class="btn" id="apNext">Next</button></div>
+      </form>
+    </div>`,
+      after() {
+        const f = $("#apForm");
+        const paint = () => {
+          $("#apSteps").innerHTML = `<ol class="steps" aria-label="Progress">${labels.map((l, i) => `<li class="${i + 1 === step ? "on" : i + 1 < step ? "done" : ""}" ${i + 1 === step ? 'aria-current="step"' : ""}>Step ${i + 1}. ${l}</li>`).join("")}</ol>`;
+          $("#apBody").innerHTML = body(); $("#apErr").textContent = "";
+          $("#apBack").style.visibility = step === 1 ? "hidden" : "visible";
+          $("#apNext").textContent = step === 5 ? "Submit application" : "Next";
+        };
+        const collect = () => { $$("#apBody [name]").forEach((el) => { if (el.type === "radio") { if (el.checked) A[el.name] = el.value; } else A[el.name] = el.value; }); ls.set("applyDraft", A); };
+        const validate = () => {
+          if (step === 1) { if (A.name.trim().length < 2) return "Enter your full name."; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email.trim())) return "Enter a valid email address."; if (A.link && !url(A.link.trim())) return "The profile link should start with https://"; }
+          if (step === 2) { const n = A.skills.split(",").filter((x) => x.trim()).length; if (n < 3 || n > 10) return "List 3 to 10 skills (" + n + " so far)."; }
+          if (step === 3) { if (A.p1title.trim().length < 4) return "Describe at least one AI project you shipped."; if (!url(A.p1link.trim())) return "Add a link for project 1, starting with https://"; if (A.p2link.trim() && !url(A.p2link.trim())) return "The link for project 2 should start with https://"; }
+          if (step === 4 && !(Number(A.rate) > 0)) return "Enter an hourly rate above zero.";
+          if (step === 5 && !A.slot) return "Pick a time for your vetting call.";
+          return "";
+        };
+        $("#apBack").addEventListener("click", () => { collect(); step = Math.max(1, step - 1); paint(); });
+        f.addEventListener("submit", async (e) => {
+          e.preventDefault(); collect();
+          const msg = validate(); if (msg) { $("#apErr").textContent = msg; return; }
+          if (step < 5) { step++; paint(); return; }
+          const data = Object.assign({}, A, { interest: "join-as-engineer", submitted_at: new Date().toISOString(), page: location.href });
+          const save = () => ls.set("applications", ls.get("applications", []).concat(data));
+          const done = (title, note) => {
+            ls.set("applyDraft", {});
+            $("main .view").innerHTML = `<div class="wrap page" style="max-width:640px"><div class="card pad-lg stack" id="apDone"><span class="badge ok">✓ ${esc(title)}</span><h1 style="font-size:28px">Thanks, ${esc(A.name.split(" ")[0])}</h1><p>${esc(note)}</p><p class="small muted">Vetting call: ${esc(fmtSlot(A.slot))}</p><div class="row"><a class="btn" href="#/projects">Browse open projects</a><a class="btn ghost" href="#/">Home</a></div></div></div>`;
+          };
+          const endpoint = window.FORWARDLINE_FORM_ENDPOINT || "";
+          if (!endpoint) { save(); done("Application saved", "Your application is saved in this browser. The form isn't connected yet, so it wasn't sent."); return; }
+          $("#apNext").disabled = true; $("#apErr").textContent = "Sending…";
+          try {
+            const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+            if (!res.ok) throw new Error(String(res.status));
+            done("Application sent", "We'll confirm your vetting call by email within one working day.");
+          } catch (err) { save(); done("Application saved", "It didn't send, so we saved it in this browser. Please try again later."); }
+        });
+        paint();
+      } };
+  }
+
   function notFound() {
     return { title: "Not found", html: `<div class="wrap page" style="text-align:center"><h1 style="font-size:32px">Page not found</h1><p class="muted" style="margin:8px 0 16px">That link doesn't go anywhere.</p><a class="btn" href="#/">Go home</a></div>` };
   }
@@ -747,7 +975,13 @@
     if (b.dataset.action === "reset") { ls.clear(); toast("Demo data reset."); go("#/"); render(); }
     if (b.dataset.action === "menu") { const n = $(".mainnav"); n.classList.toggle("open"); b.setAttribute("aria-expanded", String(n.classList.contains("open"))); }
   });
-  $("#topSearch").addEventListener("submit", (e) => { e.preventDefault(); go("#/" + $("#topScope").value + "?q=" + encodeURIComponent($("#topQ").value.trim())); });
+  const searchDrop = $("#searchDrop"), searchBtn = $("#searchToggle");
+  const setSearch = (open) => { searchDrop.hidden = !open; searchBtn.setAttribute("aria-expanded", String(open)); if (open) $("#topQ").focus(); };
+  searchBtn.addEventListener("click", () => setSearch(searchDrop.hidden));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !searchDrop.hidden) { setSearch(false); searchBtn.focus(); } });
+  const runSearch = (scope, text) => go("#/" + scope + "?q=" + encodeURIComponent(text.trim()));
+  $("#topSearch").addEventListener("submit", (e) => { e.preventDefault(); runSearch($("#topScope").value, $("#topQ").value); setSearch(false); });
+  $("#navSearch").addEventListener("submit", (e) => { e.preventDefault(); runSearch($("#navScope").value, $("#navQ").value); });
   window.addEventListener("hashchange", render);
   $("#y").textContent = new Date().getFullYear();
 

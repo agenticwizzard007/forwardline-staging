@@ -44,6 +44,10 @@
      "stars": 5,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "ops",
+    "sales"
    ]
   },
   {
@@ -89,6 +93,10 @@
      "stars": 5,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "support",
+    "knowledge"
    ]
   },
   {
@@ -134,6 +142,10 @@
      "stars": 5,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "docs",
+    "finance"
    ]
   },
   {
@@ -179,6 +191,10 @@
      "stars": 4,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "data",
+    "finance"
    ]
   },
   {
@@ -224,6 +240,10 @@
      "stars": 5,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "cos",
+    "ops"
    ]
   },
   {
@@ -269,6 +289,10 @@
      "stars": 5,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "data",
+    "knowledge"
    ]
   },
   {
@@ -314,6 +338,9 @@
      "stars": 5,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "sales"
    ]
   },
   {
@@ -359,6 +386,9 @@
      "stars": 4,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "knowledge"
    ]
   },
   {
@@ -404,6 +434,10 @@
      "stars": 5,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "support",
+    "docs"
    ]
   },
   {
@@ -449,6 +483,10 @@
      "stars": 4,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "ops",
+    "finance"
    ]
   },
   {
@@ -494,6 +532,9 @@
      "stars": 5,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "support"
    ]
   },
   {
@@ -539,6 +580,10 @@
      "stars": 5,
      "text": "Clear weekly updates and a proper handover. Would hire again."
     }
+   ],
+   "categories": [
+    "data",
+    "cos"
    ]
   }
  ],
@@ -800,6 +845,358 @@
    "timeline": "3 weeks",
    "status": "submitted",
    "createdAt": "2026-12-09T09:00:00Z"
+  }
+ ],
+ "categories": [
+  {
+   "id": "ops",
+   "name": "Ops automation",
+   "blurb": "Inbox, orders and back-office agents"
+  },
+  {
+   "id": "finance",
+   "name": "Finance and reporting",
+   "blurb": "Invoices, reconciliation, KPI reports"
+  },
+  {
+   "id": "support",
+   "name": "Customer support AI",
+   "blurb": "Copilots, triage and voice agents"
+  },
+  {
+   "id": "sales",
+   "name": "Sales and CRM",
+   "blurb": "Research, enrichment and outreach"
+  },
+  {
+   "id": "knowledge",
+   "name": "Internal knowledge and RAG",
+   "blurb": "Ask your docs, Slack and wiki"
+  },
+  {
+   "id": "cos",
+   "name": "AI Chief of Staff",
+   "blurb": "Fractional AI leadership"
+  },
+  {
+   "id": "data",
+   "name": "Data pipelines",
+   "blurb": "Warehouses, evals and monitoring"
+  },
+  {
+   "id": "docs",
+   "name": "Document processing",
+   "blurb": "Contracts, forms and extraction"
+  }
+ ],
+ "packages": [
+  {
+   "id": "invoice-erp",
+   "title": "Invoice extraction into your ERP",
+   "category": "finance",
+   "engineerId": "t3",
+   "skills": [
+    "Document AI",
+    "Python",
+    "Xero"
+   ],
+   "summary": "Supplier invoices read, checked against POs and posted to your ERP with an approval queue.",
+   "tiers": [
+    {
+     "name": "Basic",
+     "price": 3200,
+     "days": 10,
+     "includes": [
+      "1 invoice layout family",
+      "Posting to one ERP (Xero, QuickBooks or NetSuite)",
+      "Accuracy report on 100 real invoices",
+      "Handover doc"
+     ]
+    },
+    {
+     "name": "Standard",
+     "price": 5400,
+     "days": 14,
+     "includes": [
+      "Up to 5 layout families",
+      "PO matching and an approval queue",
+      "Accuracy report on 300 invoices",
+      "Team training session"
+     ]
+    },
+    {
+     "name": "Premium",
+     "price": 8900,
+     "days": 21,
+     "includes": [
+      "Unlimited layouts",
+      "PO and receipt matching, exception routing",
+      "Monitoring dashboard and alerts",
+      "30 days of support after go-live"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "support-triage",
+   "title": "Support inbox triage agent",
+   "category": "support",
+   "engineerId": "t2",
+   "skills": [
+    "RAG",
+    "Zendesk",
+    "Evaluation"
+   ],
+   "summary": "Tickets tagged, routed and drafted from your help centre, with a human approving every reply.",
+   "tiers": [
+    {
+     "name": "Basic",
+     "price": 2800,
+     "days": 7,
+     "includes": [
+      "Tagging and routing in Zendesk or Help Scout",
+      "Up to 10 categories",
+      "Eval set of 200 past tickets"
+     ]
+    },
+    {
+     "name": "Standard",
+     "price": 4900,
+     "days": 14,
+     "includes": [
+      "Everything in Basic",
+      "Draft replies from your help centre",
+      "Confidence-based handover",
+      "Weekly accuracy report"
+     ]
+    },
+    {
+     "name": "Premium",
+     "price": 7900,
+     "days": 21,
+     "includes": [
+      "Everything in Standard",
+      "Multilingual replies",
+      "Auto-send for low-risk categories, behind a switch",
+      "30 days of tuning"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kpi-report",
+   "title": "Weekly KPI report automation",
+   "category": "data",
+   "engineerId": "t4",
+   "skills": [
+    "BigQuery",
+    "Looker",
+    "LLM summaries"
+   ],
+   "summary": "Numbers from every tool pulled into one weekly report, with written commentary your execs read.",
+   "tiers": [
+    {
+     "name": "Basic",
+     "price": 2400,
+     "days": 7,
+     "includes": [
+      "Up to 3 data sources",
+      "One weekly report by email",
+      "Plain-language commentary"
+     ]
+    },
+    {
+     "name": "Standard",
+     "price": 3900,
+     "days": 10,
+     "includes": [
+      "Up to 6 sources",
+      "Report in Slack and email",
+      "Week-over-week anomaly notes"
+     ]
+    },
+    {
+     "name": "Premium",
+     "price": 6500,
+     "days": 18,
+     "includes": [
+      "Up to 12 sources",
+      "Board-ready monthly pack too",
+      "Warehouse models you own (dbt)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crm-enrichment",
+   "title": "Sales CRM enrichment agent",
+   "category": "sales",
+   "engineerId": "t7",
+   "skills": [
+    "Salesforce",
+    "Clay",
+    "LLM agents"
+   ],
+   "summary": "Accounts researched and enriched in your CRM, with personalised first drafts for reps to approve.",
+   "tiers": [
+    {
+     "name": "Basic",
+     "price": 2600,
+     "days": 7,
+     "includes": [
+      "Enrichment of up to 2,000 accounts",
+      "Firmographics and buying signals",
+      "HubSpot or Salesforce sync"
+     ]
+    },
+    {
+     "name": "Standard",
+     "price": 4400,
+     "days": 12,
+     "includes": [
+      "Everything in Basic",
+      "Personalised first-draft emails",
+      "Rep approval queue"
+     ]
+    },
+    {
+     "name": "Premium",
+     "price": 7200,
+     "days": 18,
+     "includes": [
+      "Everything in Standard",
+      "Ongoing weekly enrichment",
+      "Reply tracking and a pipeline report"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-rag",
+   "title": "Internal knowledge assistant (RAG)",
+   "category": "knowledge",
+   "engineerId": "t8",
+   "skills": [
+    "RAG",
+    "Slack",
+    "Notion"
+   ],
+   "summary": "One place to ask about policies, clients and past projects, in Slack, respecting permissions.",
+   "tiers": [
+    {
+     "name": "Basic",
+     "price": 3000,
+     "days": 10,
+     "includes": [
+      "One source (Notion, Confluence or Drive)",
+      "Slack bot",
+      "Answers with sources"
+     ]
+    },
+    {
+     "name": "Standard",
+     "price": 5200,
+     "days": 14,
+     "includes": [
+      "Up to 4 sources",
+      "Permission-aware answers",
+      "Feedback buttons and an eval set"
+     ]
+    },
+    {
+     "name": "Premium",
+     "price": 8600,
+     "days": 21,
+     "includes": [
+      "Unlimited sources",
+      "SSO and audit log",
+      "Usage dashboard and 30 days of tuning"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contract-review",
+   "title": "Contract review assistant",
+   "category": "docs",
+   "engineerId": "t9",
+   "skills": [
+    "Document AI",
+    "Azure OpenAI",
+    "Evaluation"
+   ],
+   "summary": "Contracts checked against your playbook, risky clauses flagged and a redline summary drafted for legal.",
+   "tiers": [
+    {
+     "name": "Basic",
+     "price": 3400,
+     "days": 10,
+     "includes": [
+      "One contract type",
+      "Clause extraction against your playbook",
+      "Summary for each contract"
+     ]
+    },
+    {
+     "name": "Standard",
+     "price": 5800,
+     "days": 14,
+     "includes": [
+      "Up to 4 contract types",
+      "Risk flags with suggested fallbacks",
+      "Word add-in or email intake"
+     ]
+    },
+    {
+     "name": "Premium",
+     "price": 9400,
+     "days": 24,
+     "includes": [
+      "Unlimited contract types",
+      "Redline drafts",
+      "Audit trail and reviewer sign-off"
+     ]
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "id": "sprint",
+   "title": "AI Transformation Sprint",
+   "price": "$6,500 fixed",
+   "founding": "$4,900",
+   "term": "14 days",
+   "points": [
+    "Day 1–3: map your workflows and rank them by hours saved and risk",
+    "Day 4–12: build the top one into production on your tools",
+    "Day 13–14: handover, training, a 90-day AI roadmap",
+    "Money back if nothing ships"
+   ]
+  },
+  {
+   "id": "chief-of-staff",
+   "title": "AI Chief of Staff",
+   "price": "$4,500 / month",
+   "term": "Fractional, about 1.5 days a week",
+   "points": [
+    "A senior FDE runs AI across your company",
+    "Agents for inbox, reporting, sales ops, support and hiring",
+    "Weekly ship log and an hours-saved scorecard",
+    "Tool choices, security and team training included"
+   ]
+  },
+  {
+   "id": "embedded-fde",
+   "title": "Embedded FDE",
+   "price": "From $12k / month",
+   "term": "Full time",
+   "points": [
+    "A senior forward-deployed engineer inside your team",
+    "Owns a production AI system end to end",
+    "Paid partly on production milestones",
+    "Option to hire them after 3 months"
+   ]
   }
  ]
 }
