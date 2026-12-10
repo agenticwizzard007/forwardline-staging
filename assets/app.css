@@ -239,3 +239,4 @@ dialog::backdrop{background:rgba(15,27,45,.45)}
 @media(max-width:900px){.ladder{grid-template-columns:1fr 1fr}.diag-card{flex-direction:column;align-items:flex-start}}
 @media(max-width:1023px){.mainnav a.nav-diag{display:inline-flex;align-self:flex-start;margin:4px 0 8px;color:#fff;background:var(--brand);padding:4px 12px}.mainnav a.nav-diag:hover,.mainnav a.nav-diag.on{background:var(--brand-dark);color:#fff}}
 @media(max-width:520px){.ladder{grid-template-columns:1fr}}
+@media(max-width:400px){.top .wrap{gap:8px}.topright{gap:4px}.topright .btn.sm{padding:4px 10px}.logo{font-size:19px}}
