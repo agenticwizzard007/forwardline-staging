@@ -59,7 +59,7 @@
 
   const routes = {
     "": home, talent: talentRoute, projects: projectsRoute, post: postProject, client: clientDash, engineer: engineerDash,
-    signup: signup, signin: signin, pricing: pricing, how: how, contact: contact, services: servicesRoute, apply: apply,
+    signup: signup, signin: signin, pricing: pricing, how: how, contact: contact, services: servicesRoute, apply: apply, diagnostic: diagnostic,
   };
 
   function render() {
@@ -83,10 +83,10 @@
     $(".mainnav").classList.remove("open");
     $("#topright").innerHTML = u
       ? `<a class="btn plain sm hide-sm" href="#/${u.role === "client" ? "client" : "engineer"}">Dashboard</a>
-         ${u.role === "client" ? `<a class="btn sm hide-sm" href="#/post">Post a project</a>` : `<a class="btn sm hide-sm" href="#/projects">Find work</a>`}
+         ${u.role === "client" ? `<a class="btn sm hide-sm" href="#/diagnostic">Free AI Diagnostic</a>` : `<a class="btn sm hide-sm" href="#/projects">Find work</a>`}
          <span class="who">${av(u.name, u.color, "sm")}<span class="hide-sm hide-md">${esc(u.name.split(" ")[0])}</span></span>
          <button class="btn plain sm" data-action="signout">Sign out</button>`
-      : `<a class="btn plain sm" href="#/signin">Log in</a><a class="btn sm" href="#/signup">Sign up</a>`;
+      : `<a class="btn plain sm" href="#/signin">Log in</a><a class="btn ghost sm" href="#/signup">Sign up</a><a class="btn sm hide-sm" href="#/diagnostic">Free AI Diagnostic</a>`;
   }
 
   // ---------- shared bits ----------
@@ -153,6 +153,7 @@
       <p class="lede">Senior, vetted engineers who build AI into production on your stack, in weeks. Browse talent, buy a fixed-price package, or post a project and get proposals in 48 hours.</p>
       <div class="tabs" role="tablist"><button class="on" data-tab="talent" role="tab" aria-selected="true">Find talent</button><button data-tab="projects" role="tab" aria-selected="false">Find work</button></div>
       <form class="search big" id="heroSearch" role="search"><label class="sr" for="hq">What do you want to automate?</label><input id="hq" name="q" placeholder="What do you want to automate?"><button class="btn" type="submit">Search</button></form>
+      <div class="row hero-cta"><a class="btn accent" href="#/diagnostic">Free AI Diagnostic</a><span class="small muted">Not sure where to start? A 30-minute call, then a 1-page roadmap within 48 hours.</span></div>
       <div class="pills" aria-label="Popular searches"><span class="muted small">Popular:</span>${["Invoice extraction", "Support copilot", "Sales research", "Weekly reporting", "Slack assistant", "Contract review"].map((s) => `<a class="pill" href="#/talent?q=${encodeURIComponent(s.split(" ")[0])}">${esc(s)}</a>`).join("")}</div>
     </div></section>
 
@@ -180,7 +181,7 @@
     <section class="section"><div class="wrap">
       <div class="grid g2" style="gap:40px;align-items:center">
         <div><h2>Three ways to start</h2><p class="muted" style="margin:10px 0 18px">Start small with a fixed-price sprint. Keep going with an AI Chief of Staff, or embed an engineer full time. Same vetted engineers across all three.</p>
-          <div class="row"><a class="btn" href="#/post">Post a project</a><a class="btn ghost" href="#/services">See all services</a></div></div>
+          <div class="row"><a class="btn" href="#/diagnostic">Start with a free diagnostic</a><a class="btn ghost" href="#/services">See all services</a></div></div>
         <div class="stack">
           <div class="card row between"><div><b>AI Transformation Sprint</b><div class="small muted">14 days, first workflow live, money back if nothing ships</div></div><div style="text-align:right"><b>$4,900</b><div class="small muted">founding price, then $6,500</div></div></div>
           <div class="card row between"><div><b>AI Chief of Staff</b><div class="small muted">Fractional, about 1.5 days a week</div></div><b>$4,500/mo</b></div>
@@ -693,6 +694,7 @@
       <div style="text-align:center;max-width:680px;margin:0 auto 32px"><div class="eyebrow">Offers</div><h1 style="font-size:36px;margin:8px 0">Three ways to start</h1><p class="muted">Start small with a fixed-price sprint. Keep going with an AI Chief of Staff, or embed an engineer full time. Same vetted engineers across all three.</p></div>
       <div class="grid g3">
         <div class="card pad-lg offer hl"><span class="badge">Most popular start</span><h3 style="margin-top:10px">AI Transformation Sprint</h3><div class="price"><b>$6,500</b> fixed · 14 days<div class="small"><span class="badge ok">Founding price $4,900</span></div></div>
+          <p class="small from-diag">Starts from your <a href="#/diagnostic">free diagnostic roadmap</a></p>
           <ul><li>Day 1–3: map your workflows and rank them by hours saved and risk</li><li>Day 4–12: build the top one into production on your tools</li><li>Day 13–14: handover, training, a 90-day AI roadmap</li><li>Money back if nothing ships</li></ul>
           <a class="btn" href="#/services/sprint">Start a sprint</a></div>
         <div class="card pad-lg offer"><span class="badge grey">Ongoing</span><h3 style="margin-top:10px">AI Chief of Staff</h3><div class="price"><b>$4,500</b> / month · fractional</div>
@@ -717,6 +719,8 @@
     <div class="wrap page">
       <div style="max-width:720px"><div class="eyebrow">How it works</div><h1 style="font-size:36px;margin:8px 0">From manual work to production AI in weeks</h1><p class="lede">Built for companies that know AI matters, have tried a chatbot or two, and still have the same manual work as last year.</p></div>
       <div class="grid g4" style="margin-top:32px">${steps.map(([h, p], i) => `<div class="card"><span class="num">${i + 1}</span><h3 style="margin:10px 0 6px">${esc(h)}</h3><p class="small muted">${esc(p)}</p></div>`).join("")}</div>
+      <h2 style="margin-top:56px">How clients move up</h2><p class="muted" style="margin-bottom:16px">Start free. Each step only happens if the last one paid off.</p>
+      <ol class="ladder">${[["Free diagnostic", "Free", "30-minute call, roadmap in 48 hours", "#/diagnostic"], ["AI Transformation Sprint", "$4,900 founding · $6,500", "14 days, first workflow live", "#/services/sprint"], ["AI Chief of Staff", "$4,500/month", "Fractional, about 1.5 days a week", "#/services/chief-of-staff"], ["Embedded FDE", "From $12k/month", "Full time inside your team", "#/services/embedded-fde"]].map(([h, pr, d, href], i) => `<li><a class="card hover" href="${href}"><span class="num">${i}</span><b>${esc(h)}</b><span class="price-tag">${esc(pr)}</span><span class="small muted">${esc(d)}</span></a></li>`).join("")}</ol>
       <h2 style="margin-top:56px">What engineers ship</h2><p class="muted" style="margin-bottom:16px">A few things clients usually ask for first.</p>
       <div class="grid g3">${uses.map(([h, p]) => `<div class="card"><b>${esc(h)}</b><p class="small muted" style="margin-top:4px">${esc(p)}</p></div>`).join("")}</div>
       <div class="grid g2" style="margin-top:56px;gap:40px">
@@ -734,7 +738,7 @@
   // ---------- 13. contact ----------
   function contact(rest, q) {
     const interest = q.get("interest") || "sprint";
-    const opts = [["sprint", "AI Transformation Sprint"], ["chief-of-staff", "AI Chief of Staff"], ["embedded-fde", "Embedded FDE"], ["join-as-engineer", "Joining as an engineer"]];
+    const opts = [["diagnostic", "Free AI Diagnostic"], ["sprint", "AI Transformation Sprint"], ["chief-of-staff", "AI Chief of Staff"], ["embedded-fde", "Embedded FDE"], ["join-as-engineer", "Joining as an engineer"]];
     return { title: "Book a call", html: `
     <div class="wrap page"><div class="grid g2" style="gap:40px;align-items:start">
       <div><div class="eyebrow">Talk to us</div><h1 style="font-size:36px;margin:8px 0">Book a 20-minute call</h1><p class="lede">Tell us where the manual work is. We reply within one working day with two call times and a first idea of what to build.</p></div>
@@ -786,11 +790,13 @@
     return { title: "Services", html: `
     <div class="wrap page">
       <div class="page-head"><div><div class="eyebrow">Services</div><h1 style="font-size:34px;margin-top:6px">Buy AI work at a fixed price</h1><p class="muted">Start with a core offer, or pick a package scoped by the engineer who builds it.</p></div></div>
-      <h2 style="font-size:22px;margin-bottom:12px">Core offers</h2>
+      <div class="card pad-lg diag-card"><div><span class="badge ok">Step 0 · Start here, free</span><h2 style="font-size:24px;margin:10px 0 6px">Free AI Diagnostic</h2><p class="muted">A 30-minute call. Within 48 hours, a 1-page roadmap of the 3 workflows that would save your team the most hours, with a fixed price for the first one.</p></div><a class="btn" href="#/diagnostic">Book your free diagnostic</a></div>
+      <h2 style="font-size:22px;margin:32px 0 12px">Core offers</h2>
       <div class="grid g3">${o.map((x, i) => `<div class="card pad-lg offer ${i === 0 ? "hl" : ""}">
         ${i === 0 ? `<span class="badge">Most popular start</span>` : `<span class="badge grey">${i === 1 ? "Ongoing" : "Full time"}</span>`}
         <h3 style="margin-top:10px">${esc(x.title)}</h3>
         <div class="price">${x.founding ? `<b>${esc(x.founding)}</b> <span class="small muted">founding price · regular ${esc(x.price)}</span>` : `<b>${esc(x.price)}</b>`}<div class="small muted">${esc(x.term)}</div></div>
+        ${x.id === "sprint" ? `<p class="small from-diag">Starts from your <a href="#/diagnostic">free diagnostic roadmap</a></p>` : ""}
         <ul>${x.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>
         <a class="btn ${i === 0 ? "" : "ghost"}" href="#/services/${esc(x.id)}">${i === 0 ? "Start a sprint" : "See details"}</a></div>`).join("")}</div>
       <div class="page-head" style="margin-top:48px"><div><h2 style="font-size:22px">Engineer packages</h2><p class="muted small">Each comes in Basic, Standard and Premium.</p></div>
@@ -960,6 +966,67 @@
           } catch (err) { save(); done("Application saved", "It didn't send, so we saved it in this browser. Please try again later."); }
         });
         paint();
+      } };
+  }
+
+  // ---------- free AI diagnostic ----------
+  function diagnostic() {
+    const D = Object.assign({ name: "", email: "", company: "", size: "", team: "", tried: "", slot: "" }, ls.get("diagDraft", {}));
+    const fmtSlot = (iso) => new Date(iso).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const free = /@(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|me|aol|proton|protonmail|gmx|mail|yandex)\./i;
+    const sizes = ["1-20", "20-100", "100-500", "500+"];
+    const teams = [["ops", "Operations"], ["finance", "Finance"], ["support", "Support"], ["sales", "Sales"], ["other", "Other"]];
+    return { title: "Free AI Diagnostic", html: `
+    <div class="wrap page"><div class="grid g2 diag" style="gap:40px;align-items:start">
+      <div><div class="eyebrow">Start here, free</div><h1 style="font-size:36px;margin:8px 0">Free AI Diagnostic</h1>
+        <p class="lede">A 30-minute call. Within 48 hours, a 1-page roadmap of the 3 workflows that would save your team the most hours, with a fixed price for the first one.</p>
+        <ul class="ticks" style="margin-top:20px"><li>A senior forward-deployed engineer on the call, not a salesperson</li><li>We rank your workflows by hours saved and risk</li><li>Keep the roadmap, whether or not you work with us</li><li>If you go ahead, the first workflow becomes your <a href="#/services/sprint">Sprint</a></li></ul></div>
+      <form class="card pad-lg stack" id="dgForm" novalidate>
+        <div class="grid g2"><label class="field">Your name<input type="text" name="name" autocomplete="name" value="${esc(D.name)}"></label><label class="field">Work email<input type="email" name="email" autocomplete="email" value="${esc(D.email)}"></label></div>
+        <label class="field">Company<input type="text" name="company" autocomplete="organization" value="${esc(D.company)}"></label>
+        <div class="grid g2"><label class="field">Team size<select name="size"><option value="">Choose…</option>${sizes.map((x) => `<option ${D.size === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+        <label class="field">Which team loses the most hours?<select name="team"><option value="">Choose…</option>${teams.map(([v, l]) => `<option value="${v}" ${D.team === v ? "selected" : ""}>${l}</option>`).join("")}</select></label></div>
+        <label class="field">What have you tried with AI so far?<span class="hint">A chatbot, Copilot, a pilot that stalled, nothing yet. All fine.</span><textarea name="tried" rows="3" maxlength="1000">${esc(D.tried)}</textarea></label>
+        <fieldset style="border:0"><legend class="field" style="margin-bottom:6px">Preferred call slot <span class="hint">(your time zone)</span></legend><div class="grid g3">${slots().map((x) => `<label class="choice" style="padding:10px"><input type="radio" name="slot" value="${x}" ${D.slot === x ? "checked" : ""}><span class="small">${esc(fmtSlot(x))}</span></label>`).join("")}</div></fieldset>
+        <div class="err" id="dgErr" role="alert"></div>
+        <button class="btn" type="submit" id="dgGo">Book my free diagnostic</button>
+        <p class="small muted">No cost and no commitment.</p>
+      </form>
+    </div></div>`,
+      after() {
+        const f = $("#dgForm");
+        const collect = () => { $$("#dgForm [name]").forEach((el) => { if (el.type === "radio") { if (el.checked) D[el.name] = el.value; } else D[el.name] = el.value; }); ls.set("diagDraft", D); };
+        const validate = () => {
+          if (D.name.trim().length < 2) return ["name", "Enter your name."];
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.email.trim())) return ["email", "Enter a valid email address."];
+          if (free.test(D.email.trim())) return ["email", "Use your work email, not a personal one."];
+          if (D.company.trim().length < 2) return ["company", "Enter your company name."];
+          if (!D.size) return ["size", "Choose your team size."];
+          if (!D.team) return ["team", "Choose the team that loses the most hours."];
+          if (!D.slot) return ["slot", "Pick a time for the call."];
+          return null;
+        };
+        f.addEventListener("input", collect);
+        f.addEventListener("submit", async (e) => {
+          e.preventDefault(); collect();
+          $$("#dgForm [aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+          const bad = validate();
+          if (bad) { $("#dgErr").textContent = bad[1]; const el = $(`#dgForm [name="${bad[0]}"]`); if (el) { if (el.type !== "radio") el.setAttribute("aria-invalid", "true"); el.focus(); } return; }
+          const data = Object.assign({}, D, { interest: "diagnostic", submitted_at: new Date().toISOString(), page: location.href });
+          const done = (sent) => {
+            ls.set("diagDraft", {});
+            $("main .view").innerHTML = `<div class="wrap page" style="max-width:640px"><div class="card pad-lg stack" id="dgDone"><span class="badge ok">✓ ${sent ? "Diagnostic booked" : "Saved"}</span><h1 style="font-size:28px">Diagnostic booked. Your roadmap arrives within 48 hours of the call.</h1><p class="small muted">Call: ${esc(fmtSlot(D.slot))} · ${esc(D.company)}</p>${sent ? `<p>We'll email the invite to ${esc(D.email)}.</p>` : `<p class="small muted">Saved in this browser. The form isn't connected yet, so nothing was sent.</p>`}<div class="row"><a class="btn" href="#/services">See what comes next</a><a class="btn ghost" href="#/">Home</a></div></div></div>`;
+          };
+          const endpoint = window.FORWARDLINE_FORM_ENDPOINT || "";
+          const save = () => ls.set("diagnostics", ls.get("diagnostics", []).concat(data));
+          if (!endpoint) { save(); done(false); return; }
+          $("#dgGo").disabled = true; $("#dgErr").textContent = "Sending…";
+          try {
+            const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+            if (!res.ok) throw new Error(String(res.status));
+            done(true);
+          } catch (err) { save(); done(false); }
+        });
       } };
   }
 

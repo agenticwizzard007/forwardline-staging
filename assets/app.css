@@ -220,3 +220,22 @@ dialog{border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;
 dialog::backdrop{background:rgba(15,27,45,.45)}
 ::placeholder{color:#6b7685;opacity:1}
 @media(max-width:600px){.hero .search.big{flex-direction:column;border-radius:var(--radius-lg)}.hero .search.big .btn{width:100%}}
+/* free diagnostic */
+.btn.accent{background:#9a4f00;border-color:#9a4f00;color:#fff}
+.btn.accent:hover{background:#7a3e00}
+.hero-cta{margin-top:16px;gap:12px}
+.nav-diag{display:none}
+.diag-card{display:flex;gap:24px;align-items:center;justify-content:space-between;border-color:var(--ok);background:var(--ok-tint)}
+.diag-card .muted{color:var(--ink-2)}
+.from-diag{margin:0 0 4px;color:var(--ink-2)}
+.ladder{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:none}
+.ladder a{display:flex;flex-direction:column;gap:6px;height:100%;color:var(--ink)}
+.ladder a:hover{text-decoration:none}
+.ladder .price-tag{font-weight:700;color:var(--brand-dark)}
+.ticks{list-style:none;color:var(--ink-2)}
+.ticks li{padding:6px 0 6px 24px;position:relative}
+.ticks li:before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700}
+[aria-invalid=true]{border-color:var(--bad)!important}
+@media(max-width:900px){.ladder{grid-template-columns:1fr 1fr}.diag-card{flex-direction:column;align-items:flex-start}}
+@media(max-width:1023px){.mainnav a.nav-diag{display:inline-flex;align-self:flex-start;margin:4px 0 8px;color:#fff;background:var(--brand);padding:4px 12px}.mainnav a.nav-diag:hover,.mainnav a.nav-diag.on{background:var(--brand-dark);color:#fff}}
+@media(max-width:520px){.ladder{grid-template-columns:1fr}}

@@ -1,1202 +1,1203 @@
 {
- "version": 1,
- "talent": [
-  {
-   "id": "t1",
-   "name": "Amara Okafor",
-   "title": "Forward-deployed engineer · LLM agents & ops automation",
-   "location": "Lagos, Nigeria",
-   "rate": 145,
-   "rating": 4.9,
-   "jobs": 38,
-   "availability": "Available now",
-   "commitment": "Full time",
-   "skills": [
-    "LLM agents",
-    "Python",
-    "LangGraph",
-    "HubSpot",
-    "Zapier"
-   ],
-   "bio": "Ex-consultancy FDE. I've shipped inbox and CRM agents for 20+ mid-size companies, measured in hours saved per week.",
-   "jobSuccess": 96,
-   "color": "#0b6e72",
-   "vetted": true,
-   "earned": "$342k+",
-   "portfolio": [
+  "version": 1,
+  "talent": [
     {
-     "title": "LLM agents rollout",
-     "result": "Live in production in 3 weeks"
+      "id": "t1",
+      "name": "Amara Okafor",
+      "title": "Forward-deployed engineer · LLM agents & ops automation",
+      "location": "Lagos, Nigeria",
+      "rate": 145,
+      "rating": 4.9,
+      "jobs": 38,
+      "availability": "Available now",
+      "commitment": "Full time",
+      "skills": [
+        "LLM agents",
+        "Python",
+        "LangGraph",
+        "HubSpot",
+        "Zapier"
+      ],
+      "bio": "Ex-consultancy FDE. I've shipped inbox and CRM agents for 20+ mid-size companies, measured in hours saved per week.",
+      "jobSuccess": 96,
+      "color": "#0b6e72",
+      "vetted": true,
+      "earned": "$342k+",
+      "portfolio": [
+        {
+          "title": "LLM agents rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "Python pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 5,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "ops",
+        "sales"
+      ]
     },
     {
-     "title": "Python pipeline",
-     "result": "Cut manual work by 60%"
+      "id": "t2",
+      "name": "Daniel Whitfield",
+      "title": "AI systems engineer · retrieval and support copilots",
+      "location": "Manchester, UK",
+      "rate": 160,
+      "rating": 4.8,
+      "jobs": 27,
+      "availability": "Available in 2 weeks",
+      "commitment": "Part time",
+      "skills": [
+        "RAG",
+        "TypeScript",
+        "Postgres",
+        "Zendesk",
+        "Evaluation"
+      ],
+      "bio": "Built support copilots that deflect 30–45% of tickets with a clean human handover.",
+      "jobSuccess": 92,
+      "color": "#3d5a99",
+      "vetted": true,
+      "earned": "$243k+",
+      "portfolio": [
+        {
+          "title": "RAG rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "TypeScript pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 5,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "support",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "t3",
+      "name": "Priya Raman",
+      "title": "Senior FDE · document workflows and extraction",
+      "location": "Bangalore, India",
+      "rate": 110,
+      "rating": 5.0,
+      "jobs": 44,
+      "availability": "Available now",
+      "commitment": "Full time",
+      "skills": [
+        "Document AI",
+        "Python",
+        "OCR",
+        "Azure",
+        "SAP"
+      ],
+      "bio": "Invoices, contracts and forms extracted, checked and filed. 12 production pipelines in finance and logistics.",
+      "jobSuccess": 98,
+      "color": "#8a4b9c",
+      "vetted": true,
+      "earned": "$396k+",
+      "portfolio": [
+        {
+          "title": "Document AI rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "Python pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 5,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "docs",
+        "finance"
+      ]
+    },
+    {
+      "id": "t4",
+      "name": "Mateo Alvarez",
+      "title": "Data + AI engineer · reporting on autopilot",
+      "location": "Buenos Aires, Argentina",
+      "rate": 95,
+      "rating": 4.7,
+      "jobs": 19,
+      "availability": "Available now",
+      "commitment": "Part time",
+      "skills": [
+        "dbt",
+        "BigQuery",
+        "Looker",
+        "LLM summaries",
+        "Python"
+      ],
+      "bio": "Weekly reporting pulled from every tool with written commentary your execs actually read.",
+      "jobSuccess": 88,
+      "color": "#b5562d",
+      "vetted": true,
+      "earned": "$171k+",
+      "portfolio": [
+        {
+          "title": "dbt rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "BigQuery pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 4,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "data",
+        "finance"
+      ]
+    },
+    {
+      "id": "t5",
+      "name": "Hannah Schmidt",
+      "title": "AI Chief of Staff · fractional",
+      "location": "Berlin, Germany",
+      "rate": 175,
+      "rating": 4.9,
+      "jobs": 31,
+      "availability": "Booked until Jan",
+      "commitment": "Part time",
+      "skills": [
+        "AI strategy",
+        "Agents",
+        "Microsoft 365",
+        "Security reviews",
+        "Training"
+      ],
+      "bio": "I run AI across a company 1.5 days a week: tool choices, agents, training and a weekly ship log.",
+      "jobSuccess": 95,
+      "color": "#2f7a4e",
+      "vetted": true,
+      "earned": "$279k+",
+      "portfolio": [
+        {
+          "title": "AI strategy rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "Agents pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 5,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "cos",
+        "ops"
+      ]
+    },
+    {
+      "id": "t6",
+      "name": "Kenji Watanabe",
+      "title": "ML engineer · self-hosted models",
+      "location": "Tokyo, Japan",
+      "rate": 150,
+      "rating": 4.8,
+      "jobs": 22,
+      "availability": "Available in 2 weeks",
+      "commitment": "Full time",
+      "skills": [
+        "vLLM",
+        "Kubernetes",
+        "Fine-tuning",
+        "Python",
+        "AWS"
+      ],
+      "bio": "When the data can't leave your network: private model deployments with evals and monitoring.",
+      "jobSuccess": 90,
+      "color": "#4a5568",
+      "vetted": true,
+      "earned": "$198k+",
+      "portfolio": [
+        {
+          "title": "vLLM rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "Kubernetes pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 5,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "data",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "t7",
+      "name": "Sofia Marchetti",
+      "title": "Sales ops automation engineer",
+      "location": "Milan, Italy",
+      "rate": 120,
+      "rating": 4.9,
+      "jobs": 35,
+      "availability": "Available now",
+      "commitment": "Part time",
+      "skills": [
+        "Salesforce",
+        "Clay",
+        "LLM agents",
+        "Outreach",
+        "Node.js"
+      ],
+      "bio": "Account research and first drafts with a human approving each one. Clients see 3x more first meetings per rep.",
+      "jobSuccess": 94,
+      "color": "#c2410c",
+      "vetted": true,
+      "earned": "$315k+",
+      "portfolio": [
+        {
+          "title": "Salesforce rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "Clay pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 5,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "sales"
+      ]
+    },
+    {
+      "id": "t8",
+      "name": "Yusuf Demir",
+      "title": "Full-stack FDE · internal knowledge assistants",
+      "location": "Istanbul, Türkiye",
+      "rate": 90,
+      "rating": 4.6,
+      "jobs": 15,
+      "availability": "Available now",
+      "commitment": "Full time",
+      "skills": [
+        "Next.js",
+        "RAG",
+        "Notion",
+        "Slack",
+        "OpenAI"
+      ],
+      "bio": "One place to ask about policies, clients and past projects, wired into Slack and permissions-aware.",
+      "jobSuccess": 85,
+      "color": "#0e7490",
+      "vetted": true,
+      "earned": "$135k+",
+      "portfolio": [
+        {
+          "title": "Next.js rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "RAG pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 4,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "knowledge"
+      ]
+    },
+    {
+      "id": "t9",
+      "name": "Grace Liu",
+      "title": "Embedded FDE · healthcare and regulated industries",
+      "location": "Toronto, Canada",
+      "rate": 185,
+      "rating": 5.0,
+      "jobs": 18,
+      "availability": "Available in 1 month",
+      "commitment": "Full time",
+      "skills": [
+        "HIPAA",
+        "Python",
+        "Azure OpenAI",
+        "Evaluation",
+        "FHIR"
+      ],
+      "bio": "Production AI in regulated settings, with audit trails, red-teaming and sign-off from compliance.",
+      "jobSuccess": 97,
+      "color": "#9d174d",
+      "vetted": true,
+      "earned": "$162k+",
+      "portfolio": [
+        {
+          "title": "HIPAA rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "Python pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 5,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "support",
+        "docs"
+      ]
+    },
+    {
+      "id": "t10",
+      "name": "Lucas Moreau",
+      "title": "Workflow automation engineer · ops and finance",
+      "location": "Lyon, France",
+      "rate": 100,
+      "rating": 4.7,
+      "jobs": 26,
+      "availability": "Available now",
+      "commitment": "Part time",
+      "skills": [
+        "n8n",
+        "Python",
+        "Google Workspace",
+        "Xero",
+        "LLM agents"
+      ],
+      "bio": "Back-office automations for ops and finance teams: orders, reconciliation, approvals.",
+      "jobSuccess": 87,
+      "color": "#6b46c1",
+      "vetted": true,
+      "earned": "$234k+",
+      "portfolio": [
+        {
+          "title": "n8n rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "Python pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 4,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "ops",
+        "finance"
+      ]
+    },
+    {
+      "id": "t11",
+      "name": "Aisha Bello",
+      "title": "Voice and support AI engineer",
+      "location": "Nairobi, Kenya",
+      "rate": 105,
+      "rating": 4.8,
+      "jobs": 21,
+      "availability": "Available now",
+      "commitment": "Full time",
+      "skills": [
+        "Voice agents",
+        "Twilio",
+        "RAG",
+        "Zendesk",
+        "TypeScript"
+      ],
+      "bio": "Phone and chat support agents that know when to hand over. Live in 4 languages.",
+      "jobSuccess": 91,
+      "color": "#047857",
+      "vetted": true,
+      "earned": "$189k+",
+      "portfolio": [
+        {
+          "title": "Voice agents rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "Twilio pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 5,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "support"
+      ]
+    },
+    {
+      "id": "t12",
+      "name": "Tom Eriksen",
+      "title": "Platform engineer · AI evals and guardrails",
+      "location": "Oslo, Norway",
+      "rate": 165,
+      "rating": 4.9,
+      "jobs": 29,
+      "availability": "Booked until Feb",
+      "commitment": "Part time",
+      "skills": [
+        "Evals",
+        "Guardrails",
+        "Python",
+        "Observability",
+        "GCP"
+      ],
+      "bio": "Make your existing AI features measurable and safe: eval suites, monitoring and incident playbooks.",
+      "jobSuccess": 93,
+      "color": "#1e40af",
+      "vetted": true,
+      "earned": "$261k+",
+      "portfolio": [
+        {
+          "title": "Evals rollout",
+          "result": "Live in production in 3 weeks"
+        },
+        {
+          "title": "Guardrails pipeline",
+          "result": "Cut manual work by 60%"
+        }
+      ],
+      "reviews": [
+        {
+          "by": "Head of Operations, logistics company",
+          "stars": 5,
+          "text": "Shipped exactly what we scoped, and our team still uses it every day."
+        },
+        {
+          "by": "COO, B2B SaaS",
+          "stars": 5,
+          "text": "Clear weekly updates and a proper handover. Would hire again."
+        }
+      ],
+      "categories": [
+        "data",
+        "cos"
+      ]
     }
-   ],
-   "reviews": [
+  ],
+  "projects": [
     {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
+      "id": "p1",
+      "title": "Inbox triage agent for a 40-person ops team",
+      "category": "Operations",
+      "engagement": "sprint",
+      "budgetType": "fixed",
+      "budget": 6500,
+      "duration": "2 weeks",
+      "level": "Expert",
+      "skills": [
+        "LLM agents",
+        "Google Workspace",
+        "HubSpot"
+      ],
+      "description": "Our ops team spends about 2 days a week copying orders from email into HubSpot. We want an agent that reads incoming order emails, drafts the CRM record and flags anything unusual for a human.",
+      "clientId": "c-demo",
+      "clientName": "Brightline Logistics",
+      "clientLocation": "Rotterdam, Netherlands",
+      "postedDaysAgo": 1,
+      "proposals": 4,
+      "status": "open"
     },
     {
-     "by": "COO, B2B SaaS",
-     "stars": 5,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
+      "id": "p2",
+      "title": "Support copilot on our help centre and Zendesk history",
+      "category": "Customer support",
+      "engagement": "fractional",
+      "budgetType": "hourly",
+      "budget": 140,
+      "duration": "1–3 months",
+      "level": "Expert",
+      "skills": [
+        "RAG",
+        "Zendesk",
+        "Evaluation"
+      ],
+      "description": "Answer tier-1 questions from our docs and past tickets, with a clean handover to an agent when confidence is low. We'd like eval numbers before launch.",
+      "clientId": "c-northwind",
+      "clientName": "Northwind Health Supplies",
+      "clientLocation": "Denver, USA",
+      "postedDaysAgo": 2,
+      "proposals": 11,
+      "status": "open"
+    },
+    {
+      "id": "p3",
+      "title": "Invoice extraction into Xero",
+      "category": "Finance",
+      "engagement": "sprint",
+      "budgetType": "fixed",
+      "budget": 8000,
+      "duration": "3 weeks",
+      "level": "Intermediate",
+      "skills": [
+        "Document AI",
+        "Xero",
+        "Python"
+      ],
+      "description": "About 1,200 supplier invoices a month arrive as PDFs. Extract, validate against POs and post to Xero with an approval queue.",
+      "clientId": "c-demo",
+      "clientName": "Brightline Logistics",
+      "clientLocation": "Rotterdam, Netherlands",
+      "postedDaysAgo": 3,
+      "proposals": 7,
+      "status": "open"
+    },
+    {
+      "id": "p4",
+      "title": "Fractional AI Chief of Staff for a 120-person agency",
+      "category": "Strategy",
+      "engagement": "fractional",
+      "budgetType": "monthly",
+      "budget": 4500,
+      "duration": "6+ months",
+      "level": "Expert",
+      "skills": [
+        "AI strategy",
+        "Training",
+        "Agents"
+      ],
+      "description": "We need someone senior to own AI across the agency about 1.5 days a week: pick tools, ship agents, train teams and report hours saved.",
+      "clientId": "c-harbor",
+      "clientName": "Harbor & Co. Agency",
+      "clientLocation": "Sydney, Australia",
+      "postedDaysAgo": 1,
+      "proposals": 9,
+      "status": "open"
+    },
+    {
+      "id": "p5",
+      "title": "Weekly board reporting on autopilot",
+      "category": "Data",
+      "engagement": "sprint",
+      "budgetType": "fixed",
+      "budget": 5500,
+      "duration": "2 weeks",
+      "level": "Intermediate",
+      "skills": [
+        "BigQuery",
+        "Looker",
+        "LLM summaries"
+      ],
+      "description": "Pull numbers from Stripe, HubSpot and our warehouse into one weekly report with written commentary.",
+      "clientId": "c-northwind",
+      "clientName": "Northwind Health Supplies",
+      "clientLocation": "Denver, USA",
+      "postedDaysAgo": 5,
+      "proposals": 3,
+      "status": "open"
+    },
+    {
+      "id": "p6",
+      "title": "Embedded FDE for a private LLM deployment",
+      "category": "Engineering",
+      "engagement": "embedded",
+      "budgetType": "monthly",
+      "budget": 14000,
+      "duration": "6+ months",
+      "level": "Expert",
+      "skills": [
+        "vLLM",
+        "Kubernetes",
+        "Evaluation"
+      ],
+      "description": "Customer data can't leave our VPC. We want a senior engineer embedded full time to deploy and run a self-hosted model platform.",
+      "clientId": "c-harbor",
+      "clientName": "Harbor & Co. Agency",
+      "clientLocation": "Sydney, Australia",
+      "postedDaysAgo": 6,
+      "proposals": 5,
+      "status": "open"
+    },
+    {
+      "id": "p7",
+      "title": "Sales research and first-draft outreach",
+      "category": "Sales",
+      "engagement": "sprint",
+      "budgetType": "fixed",
+      "budget": 6000,
+      "duration": "2 weeks",
+      "level": "Intermediate",
+      "skills": [
+        "Salesforce",
+        "Clay",
+        "LLM agents"
+      ],
+      "description": "Research accounts from our Salesforce lists and draft personalised first emails for rep approval.",
+      "clientId": "c-demo",
+      "clientName": "Brightline Logistics",
+      "clientLocation": "Rotterdam, Netherlands",
+      "postedDaysAgo": 2,
+      "proposals": 12,
+      "status": "open"
+    },
+    {
+      "id": "p8",
+      "title": "Internal knowledge assistant in Slack",
+      "category": "Operations",
+      "engagement": "sprint",
+      "budgetType": "fixed",
+      "budget": 7000,
+      "duration": "3 weeks",
+      "level": "Intermediate",
+      "skills": [
+        "RAG",
+        "Slack",
+        "Notion"
+      ],
+      "description": "One place to ask about policies, clients and past projects. Must respect Notion permissions.",
+      "clientId": "c-northwind",
+      "clientName": "Northwind Health Supplies",
+      "clientLocation": "Denver, USA",
+      "postedDaysAgo": 4,
+      "proposals": 6,
+      "status": "open"
+    },
+    {
+      "id": "p9",
+      "title": "Voice agent for appointment booking",
+      "category": "Customer support",
+      "engagement": "fractional",
+      "budgetType": "hourly",
+      "budget": 110,
+      "duration": "1–3 months",
+      "level": "Intermediate",
+      "skills": [
+        "Voice agents",
+        "Twilio"
+      ],
+      "description": "Inbound calls for 14 clinics: book, move and cancel appointments, hand over to staff when needed.",
+      "clientId": "c-harbor",
+      "clientName": "Harbor & Co. Agency",
+      "clientLocation": "Sydney, Australia",
+      "postedDaysAgo": 7,
+      "proposals": 2,
+      "status": "open"
+    },
+    {
+      "id": "p10",
+      "title": "Eval suite and guardrails for our AI feature",
+      "category": "Engineering",
+      "engagement": "sprint",
+      "budgetType": "fixed",
+      "budget": 9000,
+      "duration": "3 weeks",
+      "level": "Expert",
+      "skills": [
+        "Evals",
+        "Guardrails",
+        "Observability"
+      ],
+      "description": "We shipped an AI feature fast. Now we need evals, monitoring and an incident playbook before the enterprise launch.",
+      "clientId": "c-northwind",
+      "clientName": "Northwind Health Supplies",
+      "clientLocation": "Denver, USA",
+      "postedDaysAgo": 3,
+      "proposals": 8,
+      "status": "open"
     }
-   ],
-   "categories": [
-    "ops",
-    "sales"
-   ]
-  },
-  {
-   "id": "t2",
-   "name": "Daniel Whitfield",
-   "title": "AI systems engineer · retrieval and support copilots",
-   "location": "Manchester, UK",
-   "rate": 160,
-   "rating": 4.8,
-   "jobs": 27,
-   "availability": "Available in 2 weeks",
-   "commitment": "Part time",
-   "skills": [
-    "RAG",
-    "TypeScript",
-    "Postgres",
-    "Zendesk",
-    "Evaluation"
-   ],
-   "bio": "Built support copilots that deflect 30–45% of tickets with a clean human handover.",
-   "jobSuccess": 92,
-   "color": "#3d5a99",
-   "vetted": true,
-   "earned": "$243k+",
-   "portfolio": [
+  ],
+  "accounts": [
     {
-     "title": "RAG rollout",
-     "result": "Live in production in 3 weeks"
+      "id": "c-demo",
+      "role": "client",
+      "name": "Jordan Avery",
+      "email": "client@demo.forwardline.dev",
+      "company": "Brightline Logistics"
     },
     {
-     "title": "TypeScript pipeline",
-     "result": "Cut manual work by 60%"
+      "id": "t1",
+      "role": "engineer",
+      "name": "Amara Okafor",
+      "email": "engineer@demo.forwardline.dev"
     }
-   ],
-   "reviews": [
+  ],
+  "proposals": [
     {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
+      "id": "s1",
+      "projectId": "p1",
+      "engineerId": "t3",
+      "engineerName": "Priya Raman",
+      "cover": "I've shipped three order-intake agents on HubSpot. I'd start with your top 50 order emails, build an eval set, then go live with a review queue in week one.",
+      "bid": 6500,
+      "timeline": "2 weeks",
+      "status": "submitted",
+      "createdAt": "2026-12-08T10:00:00Z"
     },
     {
-     "by": "COO, B2B SaaS",
-     "stars": 5,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
+      "id": "s2",
+      "projectId": "p3",
+      "engineerId": "t10",
+      "engineerName": "Lucas Moreau",
+      "cover": "Invoice-to-Xero is my most common project. PO matching with an approval queue, live within 3 weeks.",
+      "bid": 7800,
+      "timeline": "3 weeks",
+      "status": "submitted",
+      "createdAt": "2026-12-09T09:00:00Z"
     }
-   ],
-   "categories": [
-    "support",
-    "knowledge"
-   ]
-  },
-  {
-   "id": "t3",
-   "name": "Priya Raman",
-   "title": "Senior FDE · document workflows and extraction",
-   "location": "Bangalore, India",
-   "rate": 110,
-   "rating": 5.0,
-   "jobs": 44,
-   "availability": "Available now",
-   "commitment": "Full time",
-   "skills": [
-    "Document AI",
-    "Python",
-    "OCR",
-    "Azure",
-    "SAP"
-   ],
-   "bio": "Invoices, contracts and forms extracted, checked and filed. 12 production pipelines in finance and logistics.",
-   "jobSuccess": 98,
-   "color": "#8a4b9c",
-   "vetted": true,
-   "earned": "$396k+",
-   "portfolio": [
+  ],
+  "categories": [
     {
-     "title": "Document AI rollout",
-     "result": "Live in production in 3 weeks"
+      "id": "ops",
+      "name": "Ops automation",
+      "blurb": "Inbox, orders and back-office agents"
     },
     {
-     "title": "Python pipeline",
-     "result": "Cut manual work by 60%"
+      "id": "finance",
+      "name": "Finance and reporting",
+      "blurb": "Invoices, reconciliation, KPI reports"
+    },
+    {
+      "id": "support",
+      "name": "Customer support AI",
+      "blurb": "Copilots, triage and voice agents"
+    },
+    {
+      "id": "sales",
+      "name": "Sales and CRM",
+      "blurb": "Research, enrichment and outreach"
+    },
+    {
+      "id": "knowledge",
+      "name": "Internal knowledge and RAG",
+      "blurb": "Ask your docs, Slack and wiki"
+    },
+    {
+      "id": "cos",
+      "name": "AI Chief of Staff",
+      "blurb": "Fractional AI leadership"
+    },
+    {
+      "id": "data",
+      "name": "Data pipelines",
+      "blurb": "Warehouses, evals and monitoring"
+    },
+    {
+      "id": "docs",
+      "name": "Document processing",
+      "blurb": "Contracts, forms and extraction"
     }
-   ],
-   "reviews": [
+  ],
+  "packages": [
     {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
+      "id": "invoice-erp",
+      "title": "Invoice extraction into your ERP",
+      "category": "finance",
+      "engineerId": "t3",
+      "skills": [
+        "Document AI",
+        "Python",
+        "Xero"
+      ],
+      "summary": "Supplier invoices read, checked against POs and posted to your ERP with an approval queue.",
+      "tiers": [
+        {
+          "name": "Basic",
+          "price": 3200,
+          "days": 10,
+          "includes": [
+            "1 invoice layout family",
+            "Posting to one ERP (Xero, QuickBooks or NetSuite)",
+            "Accuracy report on 100 real invoices",
+            "Handover doc"
+          ]
+        },
+        {
+          "name": "Standard",
+          "price": 5400,
+          "days": 14,
+          "includes": [
+            "Up to 5 layout families",
+            "PO matching and an approval queue",
+            "Accuracy report on 300 invoices",
+            "Team training session"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": 8900,
+          "days": 21,
+          "includes": [
+            "Unlimited layouts",
+            "PO and receipt matching, exception routing",
+            "Monitoring dashboard and alerts",
+            "30 days of support after go-live"
+          ]
+        }
+      ]
     },
     {
-     "by": "COO, B2B SaaS",
-     "stars": 5,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
+      "id": "support-triage",
+      "title": "Support inbox triage agent",
+      "category": "support",
+      "engineerId": "t2",
+      "skills": [
+        "RAG",
+        "Zendesk",
+        "Evaluation"
+      ],
+      "summary": "Tickets tagged, routed and drafted from your help centre, with a human approving every reply.",
+      "tiers": [
+        {
+          "name": "Basic",
+          "price": 2800,
+          "days": 7,
+          "includes": [
+            "Tagging and routing in Zendesk or Help Scout",
+            "Up to 10 categories",
+            "Eval set of 200 past tickets"
+          ]
+        },
+        {
+          "name": "Standard",
+          "price": 4900,
+          "days": 14,
+          "includes": [
+            "Everything in Basic",
+            "Draft replies from your help centre",
+            "Confidence-based handover",
+            "Weekly accuracy report"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": 7900,
+          "days": 21,
+          "includes": [
+            "Everything in Standard",
+            "Multilingual replies",
+            "Auto-send for low-risk categories, behind a switch",
+            "30 days of tuning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kpi-report",
+      "title": "Weekly KPI report automation",
+      "category": "data",
+      "engineerId": "t4",
+      "skills": [
+        "BigQuery",
+        "Looker",
+        "LLM summaries"
+      ],
+      "summary": "Numbers from every tool pulled into one weekly report, with written commentary your execs read.",
+      "tiers": [
+        {
+          "name": "Basic",
+          "price": 2400,
+          "days": 7,
+          "includes": [
+            "Up to 3 data sources",
+            "One weekly report by email",
+            "Plain-language commentary"
+          ]
+        },
+        {
+          "name": "Standard",
+          "price": 3900,
+          "days": 10,
+          "includes": [
+            "Up to 6 sources",
+            "Report in Slack and email",
+            "Week-over-week anomaly notes"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": 6500,
+          "days": 18,
+          "includes": [
+            "Up to 12 sources",
+            "Board-ready monthly pack too",
+            "Warehouse models you own (dbt)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crm-enrichment",
+      "title": "Sales CRM enrichment agent",
+      "category": "sales",
+      "engineerId": "t7",
+      "skills": [
+        "Salesforce",
+        "Clay",
+        "LLM agents"
+      ],
+      "summary": "Accounts researched and enriched in your CRM, with personalised first drafts for reps to approve.",
+      "tiers": [
+        {
+          "name": "Basic",
+          "price": 2600,
+          "days": 7,
+          "includes": [
+            "Enrichment of up to 2,000 accounts",
+            "Firmographics and buying signals",
+            "HubSpot or Salesforce sync"
+          ]
+        },
+        {
+          "name": "Standard",
+          "price": 4400,
+          "days": 12,
+          "includes": [
+            "Everything in Basic",
+            "Personalised first-draft emails",
+            "Rep approval queue"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": 7200,
+          "days": 18,
+          "includes": [
+            "Everything in Standard",
+            "Ongoing weekly enrichment",
+            "Reply tracking and a pipeline report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knowledge-rag",
+      "title": "Internal knowledge assistant (RAG)",
+      "category": "knowledge",
+      "engineerId": "t8",
+      "skills": [
+        "RAG",
+        "Slack",
+        "Notion"
+      ],
+      "summary": "One place to ask about policies, clients and past projects, in Slack, respecting permissions.",
+      "tiers": [
+        {
+          "name": "Basic",
+          "price": 3000,
+          "days": 10,
+          "includes": [
+            "One source (Notion, Confluence or Drive)",
+            "Slack bot",
+            "Answers with sources"
+          ]
+        },
+        {
+          "name": "Standard",
+          "price": 5200,
+          "days": 14,
+          "includes": [
+            "Up to 4 sources",
+            "Permission-aware answers",
+            "Feedback buttons and an eval set"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": 8600,
+          "days": 21,
+          "includes": [
+            "Unlimited sources",
+            "SSO and audit log",
+            "Usage dashboard and 30 days of tuning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contract-review",
+      "title": "Contract review assistant",
+      "category": "docs",
+      "engineerId": "t9",
+      "skills": [
+        "Document AI",
+        "Azure OpenAI",
+        "Evaluation"
+      ],
+      "summary": "Contracts checked against your playbook, risky clauses flagged and a redline summary drafted for legal.",
+      "tiers": [
+        {
+          "name": "Basic",
+          "price": 3400,
+          "days": 10,
+          "includes": [
+            "One contract type",
+            "Clause extraction against your playbook",
+            "Summary for each contract"
+          ]
+        },
+        {
+          "name": "Standard",
+          "price": 5800,
+          "days": 14,
+          "includes": [
+            "Up to 4 contract types",
+            "Risk flags with suggested fallbacks",
+            "Word add-in or email intake"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": 9400,
+          "days": 24,
+          "includes": [
+            "Unlimited contract types",
+            "Redline drafts",
+            "Audit trail and reviewer sign-off"
+          ]
+        }
+      ]
     }
-   ],
-   "categories": [
-    "docs",
-    "finance"
-   ]
-  },
-  {
-   "id": "t4",
-   "name": "Mateo Alvarez",
-   "title": "Data + AI engineer · reporting on autopilot",
-   "location": "Buenos Aires, Argentina",
-   "rate": 95,
-   "rating": 4.7,
-   "jobs": 19,
-   "availability": "Available now",
-   "commitment": "Part time",
-   "skills": [
-    "dbt",
-    "BigQuery",
-    "Looker",
-    "LLM summaries",
-    "Python"
-   ],
-   "bio": "Weekly reporting pulled from every tool with written commentary your execs actually read.",
-   "jobSuccess": 88,
-   "color": "#b5562d",
-   "vetted": true,
-   "earned": "$171k+",
-   "portfolio": [
+  ],
+  "offers": [
     {
-     "title": "dbt rollout",
-     "result": "Live in production in 3 weeks"
+      "id": "sprint",
+      "title": "AI Transformation Sprint",
+      "price": "$6,500 fixed",
+      "founding": "$4,900",
+      "term": "14 days",
+      "points": [
+        "Starts from your free diagnostic roadmap",
+        "Day 1–3: map your workflows and rank them by hours saved and risk",
+        "Day 4–12: build the top one into production on your tools",
+        "Day 13–14: handover, training, a 90-day AI roadmap",
+        "Money back if nothing ships"
+      ]
     },
     {
-     "title": "BigQuery pipeline",
-     "result": "Cut manual work by 60%"
+      "id": "chief-of-staff",
+      "title": "AI Chief of Staff",
+      "price": "$4,500 / month",
+      "term": "Fractional, about 1.5 days a week",
+      "points": [
+        "A senior FDE runs AI across your company",
+        "Agents for inbox, reporting, sales ops, support and hiring",
+        "Weekly ship log and an hours-saved scorecard",
+        "Tool choices, security and team training included"
+      ]
+    },
+    {
+      "id": "embedded-fde",
+      "title": "Embedded FDE",
+      "price": "From $12k / month",
+      "term": "Full time",
+      "points": [
+        "A senior forward-deployed engineer inside your team",
+        "Owns a production AI system end to end",
+        "Paid partly on production milestones",
+        "Option to hire them after 3 months"
+      ]
     }
-   ],
-   "reviews": [
-    {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
-    },
-    {
-     "by": "COO, B2B SaaS",
-     "stars": 4,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
-    }
-   ],
-   "categories": [
-    "data",
-    "finance"
-   ]
-  },
-  {
-   "id": "t5",
-   "name": "Hannah Schmidt",
-   "title": "AI Chief of Staff · fractional",
-   "location": "Berlin, Germany",
-   "rate": 175,
-   "rating": 4.9,
-   "jobs": 31,
-   "availability": "Booked until Jan",
-   "commitment": "Part time",
-   "skills": [
-    "AI strategy",
-    "Agents",
-    "Microsoft 365",
-    "Security reviews",
-    "Training"
-   ],
-   "bio": "I run AI across a company 1.5 days a week: tool choices, agents, training and a weekly ship log.",
-   "jobSuccess": 95,
-   "color": "#2f7a4e",
-   "vetted": true,
-   "earned": "$279k+",
-   "portfolio": [
-    {
-     "title": "AI strategy rollout",
-     "result": "Live in production in 3 weeks"
-    },
-    {
-     "title": "Agents pipeline",
-     "result": "Cut manual work by 60%"
-    }
-   ],
-   "reviews": [
-    {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
-    },
-    {
-     "by": "COO, B2B SaaS",
-     "stars": 5,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
-    }
-   ],
-   "categories": [
-    "cos",
-    "ops"
-   ]
-  },
-  {
-   "id": "t6",
-   "name": "Kenji Watanabe",
-   "title": "ML engineer · self-hosted models",
-   "location": "Tokyo, Japan",
-   "rate": 150,
-   "rating": 4.8,
-   "jobs": 22,
-   "availability": "Available in 2 weeks",
-   "commitment": "Full time",
-   "skills": [
-    "vLLM",
-    "Kubernetes",
-    "Fine-tuning",
-    "Python",
-    "AWS"
-   ],
-   "bio": "When the data can't leave your network: private model deployments with evals and monitoring.",
-   "jobSuccess": 90,
-   "color": "#4a5568",
-   "vetted": true,
-   "earned": "$198k+",
-   "portfolio": [
-    {
-     "title": "vLLM rollout",
-     "result": "Live in production in 3 weeks"
-    },
-    {
-     "title": "Kubernetes pipeline",
-     "result": "Cut manual work by 60%"
-    }
-   ],
-   "reviews": [
-    {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
-    },
-    {
-     "by": "COO, B2B SaaS",
-     "stars": 5,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
-    }
-   ],
-   "categories": [
-    "data",
-    "knowledge"
-   ]
-  },
-  {
-   "id": "t7",
-   "name": "Sofia Marchetti",
-   "title": "Sales ops automation engineer",
-   "location": "Milan, Italy",
-   "rate": 120,
-   "rating": 4.9,
-   "jobs": 35,
-   "availability": "Available now",
-   "commitment": "Part time",
-   "skills": [
-    "Salesforce",
-    "Clay",
-    "LLM agents",
-    "Outreach",
-    "Node.js"
-   ],
-   "bio": "Account research and first drafts with a human approving each one. Clients see 3x more first meetings per rep.",
-   "jobSuccess": 94,
-   "color": "#c2410c",
-   "vetted": true,
-   "earned": "$315k+",
-   "portfolio": [
-    {
-     "title": "Salesforce rollout",
-     "result": "Live in production in 3 weeks"
-    },
-    {
-     "title": "Clay pipeline",
-     "result": "Cut manual work by 60%"
-    }
-   ],
-   "reviews": [
-    {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
-    },
-    {
-     "by": "COO, B2B SaaS",
-     "stars": 5,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
-    }
-   ],
-   "categories": [
-    "sales"
-   ]
-  },
-  {
-   "id": "t8",
-   "name": "Yusuf Demir",
-   "title": "Full-stack FDE · internal knowledge assistants",
-   "location": "Istanbul, Türkiye",
-   "rate": 90,
-   "rating": 4.6,
-   "jobs": 15,
-   "availability": "Available now",
-   "commitment": "Full time",
-   "skills": [
-    "Next.js",
-    "RAG",
-    "Notion",
-    "Slack",
-    "OpenAI"
-   ],
-   "bio": "One place to ask about policies, clients and past projects, wired into Slack and permissions-aware.",
-   "jobSuccess": 85,
-   "color": "#0e7490",
-   "vetted": true,
-   "earned": "$135k+",
-   "portfolio": [
-    {
-     "title": "Next.js rollout",
-     "result": "Live in production in 3 weeks"
-    },
-    {
-     "title": "RAG pipeline",
-     "result": "Cut manual work by 60%"
-    }
-   ],
-   "reviews": [
-    {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
-    },
-    {
-     "by": "COO, B2B SaaS",
-     "stars": 4,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
-    }
-   ],
-   "categories": [
-    "knowledge"
-   ]
-  },
-  {
-   "id": "t9",
-   "name": "Grace Liu",
-   "title": "Embedded FDE · healthcare and regulated industries",
-   "location": "Toronto, Canada",
-   "rate": 185,
-   "rating": 5.0,
-   "jobs": 18,
-   "availability": "Available in 1 month",
-   "commitment": "Full time",
-   "skills": [
-    "HIPAA",
-    "Python",
-    "Azure OpenAI",
-    "Evaluation",
-    "FHIR"
-   ],
-   "bio": "Production AI in regulated settings, with audit trails, red-teaming and sign-off from compliance.",
-   "jobSuccess": 97,
-   "color": "#9d174d",
-   "vetted": true,
-   "earned": "$162k+",
-   "portfolio": [
-    {
-     "title": "HIPAA rollout",
-     "result": "Live in production in 3 weeks"
-    },
-    {
-     "title": "Python pipeline",
-     "result": "Cut manual work by 60%"
-    }
-   ],
-   "reviews": [
-    {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
-    },
-    {
-     "by": "COO, B2B SaaS",
-     "stars": 5,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
-    }
-   ],
-   "categories": [
-    "support",
-    "docs"
-   ]
-  },
-  {
-   "id": "t10",
-   "name": "Lucas Moreau",
-   "title": "Workflow automation engineer · ops and finance",
-   "location": "Lyon, France",
-   "rate": 100,
-   "rating": 4.7,
-   "jobs": 26,
-   "availability": "Available now",
-   "commitment": "Part time",
-   "skills": [
-    "n8n",
-    "Python",
-    "Google Workspace",
-    "Xero",
-    "LLM agents"
-   ],
-   "bio": "Back-office automations for ops and finance teams: orders, reconciliation, approvals.",
-   "jobSuccess": 87,
-   "color": "#6b46c1",
-   "vetted": true,
-   "earned": "$234k+",
-   "portfolio": [
-    {
-     "title": "n8n rollout",
-     "result": "Live in production in 3 weeks"
-    },
-    {
-     "title": "Python pipeline",
-     "result": "Cut manual work by 60%"
-    }
-   ],
-   "reviews": [
-    {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
-    },
-    {
-     "by": "COO, B2B SaaS",
-     "stars": 4,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
-    }
-   ],
-   "categories": [
-    "ops",
-    "finance"
-   ]
-  },
-  {
-   "id": "t11",
-   "name": "Aisha Bello",
-   "title": "Voice and support AI engineer",
-   "location": "Nairobi, Kenya",
-   "rate": 105,
-   "rating": 4.8,
-   "jobs": 21,
-   "availability": "Available now",
-   "commitment": "Full time",
-   "skills": [
-    "Voice agents",
-    "Twilio",
-    "RAG",
-    "Zendesk",
-    "TypeScript"
-   ],
-   "bio": "Phone and chat support agents that know when to hand over. Live in 4 languages.",
-   "jobSuccess": 91,
-   "color": "#047857",
-   "vetted": true,
-   "earned": "$189k+",
-   "portfolio": [
-    {
-     "title": "Voice agents rollout",
-     "result": "Live in production in 3 weeks"
-    },
-    {
-     "title": "Twilio pipeline",
-     "result": "Cut manual work by 60%"
-    }
-   ],
-   "reviews": [
-    {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
-    },
-    {
-     "by": "COO, B2B SaaS",
-     "stars": 5,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
-    }
-   ],
-   "categories": [
-    "support"
-   ]
-  },
-  {
-   "id": "t12",
-   "name": "Tom Eriksen",
-   "title": "Platform engineer · AI evals and guardrails",
-   "location": "Oslo, Norway",
-   "rate": 165,
-   "rating": 4.9,
-   "jobs": 29,
-   "availability": "Booked until Feb",
-   "commitment": "Part time",
-   "skills": [
-    "Evals",
-    "Guardrails",
-    "Python",
-    "Observability",
-    "GCP"
-   ],
-   "bio": "Make your existing AI features measurable and safe: eval suites, monitoring and incident playbooks.",
-   "jobSuccess": 93,
-   "color": "#1e40af",
-   "vetted": true,
-   "earned": "$261k+",
-   "portfolio": [
-    {
-     "title": "Evals rollout",
-     "result": "Live in production in 3 weeks"
-    },
-    {
-     "title": "Guardrails pipeline",
-     "result": "Cut manual work by 60%"
-    }
-   ],
-   "reviews": [
-    {
-     "by": "Head of Operations, logistics company",
-     "stars": 5,
-     "text": "Shipped exactly what we scoped, and our team still uses it every day."
-    },
-    {
-     "by": "COO, B2B SaaS",
-     "stars": 5,
-     "text": "Clear weekly updates and a proper handover. Would hire again."
-    }
-   ],
-   "categories": [
-    "data",
-    "cos"
-   ]
-  }
- ],
- "projects": [
-  {
-   "id": "p1",
-   "title": "Inbox triage agent for a 40-person ops team",
-   "category": "Operations",
-   "engagement": "sprint",
-   "budgetType": "fixed",
-   "budget": 6500,
-   "duration": "2 weeks",
-   "level": "Expert",
-   "skills": [
-    "LLM agents",
-    "Google Workspace",
-    "HubSpot"
-   ],
-   "description": "Our ops team spends about 2 days a week copying orders from email into HubSpot. We want an agent that reads incoming order emails, drafts the CRM record and flags anything unusual for a human.",
-   "clientId": "c-demo",
-   "clientName": "Brightline Logistics",
-   "clientLocation": "Rotterdam, Netherlands",
-   "postedDaysAgo": 1,
-   "proposals": 4,
-   "status": "open"
-  },
-  {
-   "id": "p2",
-   "title": "Support copilot on our help centre and Zendesk history",
-   "category": "Customer support",
-   "engagement": "fractional",
-   "budgetType": "hourly",
-   "budget": 140,
-   "duration": "1–3 months",
-   "level": "Expert",
-   "skills": [
-    "RAG",
-    "Zendesk",
-    "Evaluation"
-   ],
-   "description": "Answer tier-1 questions from our docs and past tickets, with a clean handover to an agent when confidence is low. We'd like eval numbers before launch.",
-   "clientId": "c-northwind",
-   "clientName": "Northwind Health Supplies",
-   "clientLocation": "Denver, USA",
-   "postedDaysAgo": 2,
-   "proposals": 11,
-   "status": "open"
-  },
-  {
-   "id": "p3",
-   "title": "Invoice extraction into Xero",
-   "category": "Finance",
-   "engagement": "sprint",
-   "budgetType": "fixed",
-   "budget": 8000,
-   "duration": "3 weeks",
-   "level": "Intermediate",
-   "skills": [
-    "Document AI",
-    "Xero",
-    "Python"
-   ],
-   "description": "About 1,200 supplier invoices a month arrive as PDFs. Extract, validate against POs and post to Xero with an approval queue.",
-   "clientId": "c-demo",
-   "clientName": "Brightline Logistics",
-   "clientLocation": "Rotterdam, Netherlands",
-   "postedDaysAgo": 3,
-   "proposals": 7,
-   "status": "open"
-  },
-  {
-   "id": "p4",
-   "title": "Fractional AI Chief of Staff for a 120-person agency",
-   "category": "Strategy",
-   "engagement": "fractional",
-   "budgetType": "monthly",
-   "budget": 4500,
-   "duration": "6+ months",
-   "level": "Expert",
-   "skills": [
-    "AI strategy",
-    "Training",
-    "Agents"
-   ],
-   "description": "We need someone senior to own AI across the agency about 1.5 days a week: pick tools, ship agents, train teams and report hours saved.",
-   "clientId": "c-harbor",
-   "clientName": "Harbor & Co. Agency",
-   "clientLocation": "Sydney, Australia",
-   "postedDaysAgo": 1,
-   "proposals": 9,
-   "status": "open"
-  },
-  {
-   "id": "p5",
-   "title": "Weekly board reporting on autopilot",
-   "category": "Data",
-   "engagement": "sprint",
-   "budgetType": "fixed",
-   "budget": 5500,
-   "duration": "2 weeks",
-   "level": "Intermediate",
-   "skills": [
-    "BigQuery",
-    "Looker",
-    "LLM summaries"
-   ],
-   "description": "Pull numbers from Stripe, HubSpot and our warehouse into one weekly report with written commentary.",
-   "clientId": "c-northwind",
-   "clientName": "Northwind Health Supplies",
-   "clientLocation": "Denver, USA",
-   "postedDaysAgo": 5,
-   "proposals": 3,
-   "status": "open"
-  },
-  {
-   "id": "p6",
-   "title": "Embedded FDE for a private LLM deployment",
-   "category": "Engineering",
-   "engagement": "embedded",
-   "budgetType": "monthly",
-   "budget": 14000,
-   "duration": "6+ months",
-   "level": "Expert",
-   "skills": [
-    "vLLM",
-    "Kubernetes",
-    "Evaluation"
-   ],
-   "description": "Customer data can't leave our VPC. We want a senior engineer embedded full time to deploy and run a self-hosted model platform.",
-   "clientId": "c-harbor",
-   "clientName": "Harbor & Co. Agency",
-   "clientLocation": "Sydney, Australia",
-   "postedDaysAgo": 6,
-   "proposals": 5,
-   "status": "open"
-  },
-  {
-   "id": "p7",
-   "title": "Sales research and first-draft outreach",
-   "category": "Sales",
-   "engagement": "sprint",
-   "budgetType": "fixed",
-   "budget": 6000,
-   "duration": "2 weeks",
-   "level": "Intermediate",
-   "skills": [
-    "Salesforce",
-    "Clay",
-    "LLM agents"
-   ],
-   "description": "Research accounts from our Salesforce lists and draft personalised first emails for rep approval.",
-   "clientId": "c-demo",
-   "clientName": "Brightline Logistics",
-   "clientLocation": "Rotterdam, Netherlands",
-   "postedDaysAgo": 2,
-   "proposals": 12,
-   "status": "open"
-  },
-  {
-   "id": "p8",
-   "title": "Internal knowledge assistant in Slack",
-   "category": "Operations",
-   "engagement": "sprint",
-   "budgetType": "fixed",
-   "budget": 7000,
-   "duration": "3 weeks",
-   "level": "Intermediate",
-   "skills": [
-    "RAG",
-    "Slack",
-    "Notion"
-   ],
-   "description": "One place to ask about policies, clients and past projects. Must respect Notion permissions.",
-   "clientId": "c-northwind",
-   "clientName": "Northwind Health Supplies",
-   "clientLocation": "Denver, USA",
-   "postedDaysAgo": 4,
-   "proposals": 6,
-   "status": "open"
-  },
-  {
-   "id": "p9",
-   "title": "Voice agent for appointment booking",
-   "category": "Customer support",
-   "engagement": "fractional",
-   "budgetType": "hourly",
-   "budget": 110,
-   "duration": "1–3 months",
-   "level": "Intermediate",
-   "skills": [
-    "Voice agents",
-    "Twilio"
-   ],
-   "description": "Inbound calls for 14 clinics: book, move and cancel appointments, hand over to staff when needed.",
-   "clientId": "c-harbor",
-   "clientName": "Harbor & Co. Agency",
-   "clientLocation": "Sydney, Australia",
-   "postedDaysAgo": 7,
-   "proposals": 2,
-   "status": "open"
-  },
-  {
-   "id": "p10",
-   "title": "Eval suite and guardrails for our AI feature",
-   "category": "Engineering",
-   "engagement": "sprint",
-   "budgetType": "fixed",
-   "budget": 9000,
-   "duration": "3 weeks",
-   "level": "Expert",
-   "skills": [
-    "Evals",
-    "Guardrails",
-    "Observability"
-   ],
-   "description": "We shipped an AI feature fast. Now we need evals, monitoring and an incident playbook before the enterprise launch.",
-   "clientId": "c-northwind",
-   "clientName": "Northwind Health Supplies",
-   "clientLocation": "Denver, USA",
-   "postedDaysAgo": 3,
-   "proposals": 8,
-   "status": "open"
-  }
- ],
- "accounts": [
-  {
-   "id": "c-demo",
-   "role": "client",
-   "name": "Jordan Avery",
-   "email": "client@demo.forwardline.dev",
-   "company": "Brightline Logistics"
-  },
-  {
-   "id": "t1",
-   "role": "engineer",
-   "name": "Amara Okafor",
-   "email": "engineer@demo.forwardline.dev"
-  }
- ],
- "proposals": [
-  {
-   "id": "s1",
-   "projectId": "p1",
-   "engineerId": "t3",
-   "engineerName": "Priya Raman",
-   "cover": "I've shipped three order-intake agents on HubSpot. I'd start with your top 50 order emails, build an eval set, then go live with a review queue in week one.",
-   "bid": 6500,
-   "timeline": "2 weeks",
-   "status": "submitted",
-   "createdAt": "2026-12-08T10:00:00Z"
-  },
-  {
-   "id": "s2",
-   "projectId": "p3",
-   "engineerId": "t10",
-   "engineerName": "Lucas Moreau",
-   "cover": "Invoice-to-Xero is my most common project. PO matching with an approval queue, live within 3 weeks.",
-   "bid": 7800,
-   "timeline": "3 weeks",
-   "status": "submitted",
-   "createdAt": "2026-12-09T09:00:00Z"
-  }
- ],
- "categories": [
-  {
-   "id": "ops",
-   "name": "Ops automation",
-   "blurb": "Inbox, orders and back-office agents"
-  },
-  {
-   "id": "finance",
-   "name": "Finance and reporting",
-   "blurb": "Invoices, reconciliation, KPI reports"
-  },
-  {
-   "id": "support",
-   "name": "Customer support AI",
-   "blurb": "Copilots, triage and voice agents"
-  },
-  {
-   "id": "sales",
-   "name": "Sales and CRM",
-   "blurb": "Research, enrichment and outreach"
-  },
-  {
-   "id": "knowledge",
-   "name": "Internal knowledge and RAG",
-   "blurb": "Ask your docs, Slack and wiki"
-  },
-  {
-   "id": "cos",
-   "name": "AI Chief of Staff",
-   "blurb": "Fractional AI leadership"
-  },
-  {
-   "id": "data",
-   "name": "Data pipelines",
-   "blurb": "Warehouses, evals and monitoring"
-  },
-  {
-   "id": "docs",
-   "name": "Document processing",
-   "blurb": "Contracts, forms and extraction"
-  }
- ],
- "packages": [
-  {
-   "id": "invoice-erp",
-   "title": "Invoice extraction into your ERP",
-   "category": "finance",
-   "engineerId": "t3",
-   "skills": [
-    "Document AI",
-    "Python",
-    "Xero"
-   ],
-   "summary": "Supplier invoices read, checked against POs and posted to your ERP with an approval queue.",
-   "tiers": [
-    {
-     "name": "Basic",
-     "price": 3200,
-     "days": 10,
-     "includes": [
-      "1 invoice layout family",
-      "Posting to one ERP (Xero, QuickBooks or NetSuite)",
-      "Accuracy report on 100 real invoices",
-      "Handover doc"
-     ]
-    },
-    {
-     "name": "Standard",
-     "price": 5400,
-     "days": 14,
-     "includes": [
-      "Up to 5 layout families",
-      "PO matching and an approval queue",
-      "Accuracy report on 300 invoices",
-      "Team training session"
-     ]
-    },
-    {
-     "name": "Premium",
-     "price": 8900,
-     "days": 21,
-     "includes": [
-      "Unlimited layouts",
-      "PO and receipt matching, exception routing",
-      "Monitoring dashboard and alerts",
-      "30 days of support after go-live"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "support-triage",
-   "title": "Support inbox triage agent",
-   "category": "support",
-   "engineerId": "t2",
-   "skills": [
-    "RAG",
-    "Zendesk",
-    "Evaluation"
-   ],
-   "summary": "Tickets tagged, routed and drafted from your help centre, with a human approving every reply.",
-   "tiers": [
-    {
-     "name": "Basic",
-     "price": 2800,
-     "days": 7,
-     "includes": [
-      "Tagging and routing in Zendesk or Help Scout",
-      "Up to 10 categories",
-      "Eval set of 200 past tickets"
-     ]
-    },
-    {
-     "name": "Standard",
-     "price": 4900,
-     "days": 14,
-     "includes": [
-      "Everything in Basic",
-      "Draft replies from your help centre",
-      "Confidence-based handover",
-      "Weekly accuracy report"
-     ]
-    },
-    {
-     "name": "Premium",
-     "price": 7900,
-     "days": 21,
-     "includes": [
-      "Everything in Standard",
-      "Multilingual replies",
-      "Auto-send for low-risk categories, behind a switch",
-      "30 days of tuning"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "kpi-report",
-   "title": "Weekly KPI report automation",
-   "category": "data",
-   "engineerId": "t4",
-   "skills": [
-    "BigQuery",
-    "Looker",
-    "LLM summaries"
-   ],
-   "summary": "Numbers from every tool pulled into one weekly report, with written commentary your execs read.",
-   "tiers": [
-    {
-     "name": "Basic",
-     "price": 2400,
-     "days": 7,
-     "includes": [
-      "Up to 3 data sources",
-      "One weekly report by email",
-      "Plain-language commentary"
-     ]
-    },
-    {
-     "name": "Standard",
-     "price": 3900,
-     "days": 10,
-     "includes": [
-      "Up to 6 sources",
-      "Report in Slack and email",
-      "Week-over-week anomaly notes"
-     ]
-    },
-    {
-     "name": "Premium",
-     "price": 6500,
-     "days": 18,
-     "includes": [
-      "Up to 12 sources",
-      "Board-ready monthly pack too",
-      "Warehouse models you own (dbt)"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "crm-enrichment",
-   "title": "Sales CRM enrichment agent",
-   "category": "sales",
-   "engineerId": "t7",
-   "skills": [
-    "Salesforce",
-    "Clay",
-    "LLM agents"
-   ],
-   "summary": "Accounts researched and enriched in your CRM, with personalised first drafts for reps to approve.",
-   "tiers": [
-    {
-     "name": "Basic",
-     "price": 2600,
-     "days": 7,
-     "includes": [
-      "Enrichment of up to 2,000 accounts",
-      "Firmographics and buying signals",
-      "HubSpot or Salesforce sync"
-     ]
-    },
-    {
-     "name": "Standard",
-     "price": 4400,
-     "days": 12,
-     "includes": [
-      "Everything in Basic",
-      "Personalised first-draft emails",
-      "Rep approval queue"
-     ]
-    },
-    {
-     "name": "Premium",
-     "price": 7200,
-     "days": 18,
-     "includes": [
-      "Everything in Standard",
-      "Ongoing weekly enrichment",
-      "Reply tracking and a pipeline report"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "knowledge-rag",
-   "title": "Internal knowledge assistant (RAG)",
-   "category": "knowledge",
-   "engineerId": "t8",
-   "skills": [
-    "RAG",
-    "Slack",
-    "Notion"
-   ],
-   "summary": "One place to ask about policies, clients and past projects, in Slack, respecting permissions.",
-   "tiers": [
-    {
-     "name": "Basic",
-     "price": 3000,
-     "days": 10,
-     "includes": [
-      "One source (Notion, Confluence or Drive)",
-      "Slack bot",
-      "Answers with sources"
-     ]
-    },
-    {
-     "name": "Standard",
-     "price": 5200,
-     "days": 14,
-     "includes": [
-      "Up to 4 sources",
-      "Permission-aware answers",
-      "Feedback buttons and an eval set"
-     ]
-    },
-    {
-     "name": "Premium",
-     "price": 8600,
-     "days": 21,
-     "includes": [
-      "Unlimited sources",
-      "SSO and audit log",
-      "Usage dashboard and 30 days of tuning"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "contract-review",
-   "title": "Contract review assistant",
-   "category": "docs",
-   "engineerId": "t9",
-   "skills": [
-    "Document AI",
-    "Azure OpenAI",
-    "Evaluation"
-   ],
-   "summary": "Contracts checked against your playbook, risky clauses flagged and a redline summary drafted for legal.",
-   "tiers": [
-    {
-     "name": "Basic",
-     "price": 3400,
-     "days": 10,
-     "includes": [
-      "One contract type",
-      "Clause extraction against your playbook",
-      "Summary for each contract"
-     ]
-    },
-    {
-     "name": "Standard",
-     "price": 5800,
-     "days": 14,
-     "includes": [
-      "Up to 4 contract types",
-      "Risk flags with suggested fallbacks",
-      "Word add-in or email intake"
-     ]
-    },
-    {
-     "name": "Premium",
-     "price": 9400,
-     "days": 24,
-     "includes": [
-      "Unlimited contract types",
-      "Redline drafts",
-      "Audit trail and reviewer sign-off"
-     ]
-    }
-   ]
-  }
- ],
- "offers": [
-  {
-   "id": "sprint",
-   "title": "AI Transformation Sprint",
-   "price": "$6,500 fixed",
-   "founding": "$4,900",
-   "term": "14 days",
-   "points": [
-    "Day 1–3: map your workflows and rank them by hours saved and risk",
-    "Day 4–12: build the top one into production on your tools",
-    "Day 13–14: handover, training, a 90-day AI roadmap",
-    "Money back if nothing ships"
-   ]
-  },
-  {
-   "id": "chief-of-staff",
-   "title": "AI Chief of Staff",
-   "price": "$4,500 / month",
-   "term": "Fractional, about 1.5 days a week",
-   "points": [
-    "A senior FDE runs AI across your company",
-    "Agents for inbox, reporting, sales ops, support and hiring",
-    "Weekly ship log and an hours-saved scorecard",
-    "Tool choices, security and team training included"
-   ]
-  },
-  {
-   "id": "embedded-fde",
-   "title": "Embedded FDE",
-   "price": "From $12k / month",
-   "term": "Full time",
-   "points": [
-    "A senior forward-deployed engineer inside your team",
-    "Owns a production AI system end to end",
-    "Paid partly on production milestones",
-    "Option to hire them after 3 months"
-   ]
-  }
- ]
+  ]
 }
