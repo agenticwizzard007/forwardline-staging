@@ -84,7 +84,7 @@
     $("#topright").innerHTML = u
       ? `<a class="btn plain sm hide-sm" href="#/${u.role === "client" ? "client" : "engineer"}">Dashboard</a>
          ${u.role === "client" ? `<a class="btn sm hide-sm" href="#/post">Post a project</a>` : `<a class="btn sm hide-sm" href="#/projects">Find work</a>`}
-         <span class="who">${av(u.name, u.color, "sm")}<span class="hide-sm">${esc(u.name.split(" ")[0])}</span></span>
+         <span class="who">${av(u.name, u.color, "sm")}<span class="hide-sm hide-md">${esc(u.name.split(" ")[0])}</span></span>
          <button class="btn plain sm" data-action="signout">Sign out</button>`
       : `<a class="btn plain sm" href="#/signin">Log in</a><a class="btn sm" href="#/signup">Sign up</a>`;
   }
