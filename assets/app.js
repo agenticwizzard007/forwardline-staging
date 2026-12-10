@@ -41,6 +41,40 @@
     session() { const id = ls.get("session", null); return id ? db.users().find((u) => u.id === id) || null : null; },
   };
 
+  // ---------- lead capture (shared by every form that sends a lead) ----------
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const FREE_MAIL = /@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|mail|yandex)\./i;
+  // Honeypot: hidden from people and screen readers; bots that fill every field get dropped silently.
+  const HP = `<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>`;
+  function captureUtm() {
+    const read = (p) => ({ utm_source: (p.get("utm_source") || "").slice(0, 100), utm_campaign: (p.get("utm_campaign") || "").slice(0, 100) });
+    const s = read(new URLSearchParams(location.search)), h = read(parseHash().q);
+    const u = { utm_source: h.utm_source || s.utm_source, utm_campaign: h.utm_campaign || s.utm_campaign };
+    if (u.utm_source || u.utm_campaign) ls.set("utm", u);
+  }
+  function tagLead(data) {
+    const u = ls.get("utm", {});
+    return Object.assign({}, data, { source_page: "#/" + parseHash().parts.join("/"), utm_source: u.utm_source || "", utm_campaign: u.utm_campaign || "", page: location.href, submitted_at: new Date().toISOString() });
+  }
+  // Sends through window.FORWARDLINE_FORM_ENDPOINT, or keeps it in this browser under `store`.
+  // Resolves "sent", "saved", or "spam" (honeypot filled: nothing stored or sent).
+  async function sendLead(form, data, store) {
+    if (form && form.elements.website && form.elements.website.value) return "spam";
+    const rec = tagLead(data); delete rec.website;
+    const save = () => { ls.set(store, ls.get(store, []).concat(rec)); return "saved"; };
+    const endpoint = window.FORWARDLINE_FORM_ENDPOINT || "";
+    if (!endpoint) return save();
+    try {
+      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) });
+      if (!res.ok) throw new Error(String(res.status));
+      return "sent";
+    } catch (err) { return save(); }
+  }
+  const nlBlock = (where) => `<form class="nl" data-nl="${where}" novalidate>
+    <div class="nl-copy"><b>The Forward Brief</b><span>One practical AI play a week. Free, unsubscribe any time.</span></div>
+    <div class="nl-row"><label class="sr" for="nl-${where}">Email</label><input id="nl-${where}" type="email" name="email" autocomplete="email" placeholder="you@company.com"><button class="btn" type="submit">Subscribe</button></div>
+    ${HP}<div class="small nl-msg" role="status"></div></form>`;
+
   // ---------- router ----------
   function parseHash() {
     const raw = location.hash.replace(/^#\/?/, "");
@@ -59,10 +93,11 @@
 
   const routes = {
     "": home, talent: talentRoute, projects: projectsRoute, post: postProject, client: clientDash, engineer: engineerDash,
-    signup: signup, signin: signin, pricing: pricing, how: how, contact: contact, services: servicesRoute, apply: apply, diagnostic: diagnostic,
+    signup: signup, signin: signin, pricing: pricing, how: how, contact: contact, services: servicesRoute, apply: apply, diagnostic: diagnostic, map: mapRoute, "automate-quiz": automateQuiz,
   };
 
   function render() {
+    captureUtm();
     const { parts, q } = parseHash();
     const fn = routes[parts[0] || ""] || notFound;
     const main = $("#main");
@@ -163,6 +198,15 @@
       <div class="row" style="flex-wrap:nowrap"><span class="num" aria-hidden="true">$</span><div><b>Paid by milestone</b><div class="small muted">Release payment as each piece goes live.</div></div></div>
     </div></section>
 
+    <section class="section free-tools"><div class="wrap">
+      <div class="page-head"><div><h2>Free tools to get started</h2><p class="muted">Use them on your own, or bring the results to a call.</p></div></div>
+      <div class="grid g3">
+        <a class="card hover tool-card" href="#/map"><span class="badge">Free · no sign-up</span><b>The AI Transformation Map</b><span class="small muted">Readiness score, interview script, hours-lost calculator, triage grid and a 30/60/90 plan.</span><span class="go">Open the Map →</span></a>
+        <a class="card hover tool-card" href="#/automate-quiz"><span class="badge">Free · 2 minutes</span><b>Should we automate this?</b><span class="small muted">10 questions on one workflow. Get one of 4 clear verdicts.</span><span class="go">Take the quiz →</span></a>
+        <a class="card hover tool-card" href="#/diagnostic"><span class="badge ok">Free · 30-minute call</span><b>Free AI Diagnostic</b><span class="small muted">A 1-page roadmap of your top 3 workflows within 48 hours, with a fixed price for the first.</span><span class="go">Book it →</span></a>
+      </div>
+    </div></section>
+
     <section class="section"><div class="wrap">
       <div class="page-head"><div><h2>Browse by category</h2><p class="muted">Every engineer has shipped AI in production. Pick the kind of work you need.</p></div><a href="#/talent">See all talent →</a></div>
       <div class="grid g4">${SEED.categories.map((c) => `<a class="cat" href="#/talent?cat=${encodeURIComponent(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.blurb)}</span><span class="small" style="display:block;margin-top:6px;color:var(--brand)">${db.talent().filter((t) => (t.categories || []).includes(c.id)).length} engineers</span></a>`).join("")}</div>
@@ -194,6 +238,8 @@
       <div class="page-head"><div><h2>Latest projects</h2><p class="muted">For engineers: open briefs from companies on Forwardline.</p></div><a href="#/projects">Find work →</a></div>
       <div class="grid g3">${recent.map(projectCard).join("")}</div>
     </div></section>
+
+    <section class="section nl-section"><div class="wrap">${nlBlock("home")}</div></section>
 
     <section class="section"><div class="wrap grid g2" style="gap:24px">
       <div class="card pad-lg"><div class="eyebrow">For companies</div><h3 style="margin:8px 0">Post a brief, compare proposals, ship in weeks</h3><p class="muted small">Describe where the manual work happens. Vetted engineers send fixed-price or monthly proposals. You choose, they build on your tools.</p><a class="btn" style="margin-top:16px" href="#/post">Post a project</a></div>
@@ -747,7 +793,7 @@
         <div class="grid g2"><label class="field">Company<input type="text" name="company" autocomplete="organization"></label><label class="field">Your role<input type="text" name="role" autocomplete="organization-title"></label></div>
         <label class="field">Interested in<select name="interest">${opts.map(([v, l]) => `<option value="${v}" ${v === interest ? "selected" : ""}>${l}</option>`).join("")}</select></label>
         <label class="field">Where does the manual work happen?<textarea name="message" placeholder="e.g. our ops team spends 2 days a week copying orders from email into the ERP"></textarea></label>
-        <input name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        ${HP}
         <button class="btn" type="submit">Send</button>
         <div id="formMsg" class="small" role="status"></div>
       </form>
@@ -757,17 +803,13 @@
         $("#leadForm").addEventListener("submit", async (e) => {
           e.preventDefault();
           const f = e.target, msg = $("#formMsg"), FORM_ENDPOINT = window.FORWARDLINE_FORM_ENDPOINT || "";
-          if (f.website.value) return;
-          if (!f.name.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { msg.textContent = "Add your name and a valid work email."; return; }
-          const data = Object.fromEntries(new FormData(f)); delete data.website;
-          data.submitted_at = new Date().toISOString(); data.page = location.href;
-          if (!FORM_ENDPOINT) { msg.textContent = "Thanks! The form isn't connected yet, so this didn't send. Please try again soon."; return; }
-          msg.textContent = "Sending…";
-          try {
-            const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-            if (!res.ok) throw new Error(String(res.status));
-            f.reset(); msg.textContent = "Got it. We'll reply within one working day.";
-          } catch (err) { msg.textContent = "That didn't send. Please try again in a minute."; }
+          if (!f.name.value.trim() || !EMAIL_RE.test(f.email.value.trim())) { msg.textContent = "Add your name and a valid work email."; return; }
+          const data = Object.fromEntries(new FormData(f));
+          if (q.get("about")) data.about = q.get("about");
+          msg.textContent = FORM_ENDPOINT ? "Sending…" : "";
+          const r = await sendLead(f, data, "enquiries");
+          f.reset();
+          msg.textContent = r === "saved" ? (FORM_ENDPOINT ? "It didn't send, so we saved it in this browser. Please try again later." : "Saved in this browser. The form isn't connected yet, so nothing was sent.") : "Got it. We'll reply within one working day.";
         });
       } };
   }
@@ -924,6 +966,7 @@
       <div class="eyebrow">Join the bench</div><h1 style="font-size:32px;margin:6px 0 20px">Apply as a forward-deployed engineer</h1>
       <form class="card pad-lg stack" id="apForm" novalidate>
         <div id="apSteps"></div><div class="stack" id="apBody"></div>
+        ${HP}
         <div class="err" id="apErr" role="alert"></div>
         <div class="row between"><button type="button" class="btn plain" id="apBack">Back</button><button type="submit" class="btn" id="apNext">Next</button></div>
       </form>
@@ -950,20 +993,15 @@
           e.preventDefault(); collect();
           const msg = validate(); if (msg) { $("#apErr").textContent = msg; return; }
           if (step < 5) { step++; paint(); return; }
-          const data = Object.assign({}, A, { interest: "join-as-engineer", submitted_at: new Date().toISOString(), page: location.href });
-          const save = () => ls.set("applications", ls.get("applications", []).concat(data));
           const done = (title, note) => {
             ls.set("applyDraft", {});
             $("main .view").innerHTML = `<div class="wrap page" style="max-width:640px"><div class="card pad-lg stack" id="apDone"><span class="badge ok">✓ ${esc(title)}</span><h1 style="font-size:28px">Thanks, ${esc(A.name.split(" ")[0])}</h1><p>${esc(note)}</p><p class="small muted">Vetting call: ${esc(fmtSlot(A.slot))}</p><div class="row"><a class="btn" href="#/projects">Browse open projects</a><a class="btn ghost" href="#/">Home</a></div></div></div>`;
           };
           const endpoint = window.FORWARDLINE_FORM_ENDPOINT || "";
-          if (!endpoint) { save(); done("Application saved", "Your application is saved in this browser. The form isn't connected yet, so it wasn't sent."); return; }
-          $("#apNext").disabled = true; $("#apErr").textContent = "Sending…";
-          try {
-            const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-            if (!res.ok) throw new Error(String(res.status));
-            done("Application sent", "We'll confirm your vetting call by email within one working day.");
-          } catch (err) { save(); done("Application saved", "It didn't send, so we saved it in this browser. Please try again later."); }
+          $("#apNext").disabled = true; $("#apErr").textContent = endpoint ? "Sending…" : "";
+          const r = await sendLead(f, Object.assign({}, A, { interest: "join-as-engineer" }), "applications");
+          if (r === "saved") done("Application saved", endpoint ? "It didn't send, so we saved it in this browser. Please try again later." : "Your application is saved in this browser. The form isn't connected yet, so it wasn't sent.");
+          else done("Application sent", "We'll confirm your vetting call by email within one working day.");
         });
         paint();
       } };
@@ -971,9 +1009,10 @@
 
   // ---------- free AI diagnostic ----------
   function diagnostic() {
-    const D = Object.assign({ name: "", email: "", company: "", size: "", team: "", tried: "", slot: "" }, ls.get("diagDraft", {}));
+    const D = Object.assign({ name: "", email: "", company: "", size: "", revenue: "", team: "", heard: "", tried: "", slot: "" }, ls.get("diagDraft", {}));
     const fmtSlot = (iso) => new Date(iso).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-    const free = /@(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|me|aol|proton|protonmail|gmx|mail|yandex)\./i;
+    const revenues = ["Under $5M", "$5M–$20M", "$20M–$100M", "$100M–$500M", "$500M+"];
+    const heards = ["LinkedIn", "X", "Google", "ChatGPT/Perplexity", "Newsletter", "Referral", "Podcast/webinar", "Other"];
     const sizes = ["1-20", "20-100", "100-500", "500+"];
     const teams = [["ops", "Operations"], ["finance", "Finance"], ["support", "Support"], ["sales", "Sales"], ["other", "Other"]];
     return { title: "Free AI Diagnostic", html: `
@@ -985,9 +1024,12 @@
         <div class="grid g2"><label class="field">Your name<input type="text" name="name" autocomplete="name" value="${esc(D.name)}"></label><label class="field">Work email<input type="email" name="email" autocomplete="email" value="${esc(D.email)}"></label></div>
         <label class="field">Company<input type="text" name="company" autocomplete="organization" value="${esc(D.company)}"></label>
         <div class="grid g2"><label class="field">Team size<select name="size"><option value="">Choose…</option>${sizes.map((x) => `<option ${D.size === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
-        <label class="field">Which team loses the most hours?<select name="team"><option value="">Choose…</option>${teams.map(([v, l]) => `<option value="${v}" ${D.team === v ? "selected" : ""}>${l}</option>`).join("")}</select></label></div>
+        <label class="field">Company revenue<select name="revenue"><option value="">Choose…</option>${revenues.map((x) => `<option ${D.revenue === x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label></div>
+        <div class="grid g2"><label class="field">Which team loses the most hours?<select name="team"><option value="">Choose…</option>${teams.map(([v, l]) => `<option value="${v}" ${D.team === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+        <label class="field">How did you hear about us?<select name="heard"><option value="">Choose… (optional)</option>${heards.map((x) => `<option ${D.heard === x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label></div>
         <label class="field">What have you tried with AI so far?<span class="hint">A chatbot, Copilot, a pilot that stalled, nothing yet. All fine.</span><textarea name="tried" rows="3" maxlength="1000">${esc(D.tried)}</textarea></label>
         <fieldset style="border:0"><legend class="field" style="margin-bottom:6px">Preferred call slot <span class="hint">(your time zone)</span></legend><div class="grid g3">${slots().map((x) => `<label class="choice" style="padding:10px"><input type="radio" name="slot" value="${x}" ${D.slot === x ? "checked" : ""}><span class="small">${esc(fmtSlot(x))}</span></label>`).join("")}</div></fieldset>
+        ${HP}
         <div class="err" id="dgErr" role="alert"></div>
         <button class="btn" type="submit" id="dgGo">Book my free diagnostic</button>
         <p class="small muted">No cost and no commitment.</p>
@@ -995,13 +1037,14 @@
     </div></div>`,
       after() {
         const f = $("#dgForm");
-        const collect = () => { $$("#dgForm [name]").forEach((el) => { if (el.type === "radio") { if (el.checked) D[el.name] = el.value; } else D[el.name] = el.value; }); ls.set("diagDraft", D); };
+        const collect = () => { $$("#dgForm [name]:not([name=website])").forEach((el) => { if (el.type === "radio") { if (el.checked) D[el.name] = el.value; } else D[el.name] = el.value; }); ls.set("diagDraft", D); };
         const validate = () => {
           if (D.name.trim().length < 2) return ["name", "Enter your name."];
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.email.trim())) return ["email", "Enter a valid email address."];
-          if (free.test(D.email.trim())) return ["email", "Use your work email, not a personal one."];
+          if (FREE_MAIL.test(D.email.trim())) return ["email", "Use your work email, not a personal one."];
           if (D.company.trim().length < 2) return ["company", "Enter your company name."];
           if (!D.size) return ["size", "Choose your team size."];
+          if (!D.revenue) return ["revenue", "Choose your company revenue."];
           if (!D.team) return ["team", "Choose the team that loses the most hours."];
           if (!D.slot) return ["slot", "Pick a time for the call."];
           return null;
@@ -1012,20 +1055,250 @@
           $$("#dgForm [aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
           const bad = validate();
           if (bad) { $("#dgErr").textContent = bad[1]; const el = $(`#dgForm [name="${bad[0]}"]`); if (el) { if (el.type !== "radio") el.setAttribute("aria-invalid", "true"); el.focus(); } return; }
-          const data = Object.assign({}, D, { interest: "diagnostic", submitted_at: new Date().toISOString(), page: location.href });
           const done = (sent) => {
             ls.set("diagDraft", {});
             $("main .view").innerHTML = `<div class="wrap page" style="max-width:640px"><div class="card pad-lg stack" id="dgDone"><span class="badge ok">✓ ${sent ? "Diagnostic booked" : "Saved"}</span><h1 style="font-size:28px">Diagnostic booked. Your roadmap arrives within 48 hours of the call.</h1><p class="small muted">Call: ${esc(fmtSlot(D.slot))} · ${esc(D.company)}</p>${sent ? `<p>We'll email the invite to ${esc(D.email)}.</p>` : `<p class="small muted">Saved in this browser. The form isn't connected yet, so nothing was sent.</p>`}<div class="row"><a class="btn" href="#/services">See what comes next</a><a class="btn ghost" href="#/">Home</a></div></div></div>`;
           };
-          const endpoint = window.FORWARDLINE_FORM_ENDPOINT || "";
-          const save = () => ls.set("diagnostics", ls.get("diagnostics", []).concat(data));
-          if (!endpoint) { save(); done(false); return; }
-          $("#dgGo").disabled = true; $("#dgErr").textContent = "Sending…";
-          try {
-            const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-            if (!res.ok) throw new Error(String(res.status));
-            done(true);
-          } catch (err) { save(); done(false); }
+          $("#dgGo").disabled = true; $("#dgErr").textContent = window.FORWARDLINE_FORM_ENDPOINT ? "Sending…" : "";
+          const r = await sendLead(f, Object.assign({}, D, { interest: "diagnostic" }), "diagnostics");
+          done(r !== "saved");
+        });
+      } };
+  }
+
+  // ---------- free tools: copy / print helpers ----------
+  function copyText(text) {
+    const fallback = () => { const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; } t.remove(); return ok; };
+    const report = (ok) => toast(ok ? "Copied to your clipboard." : "Couldn't copy. Select the text and copy it instead.");
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => report(true), () => report(fallback()));
+    else report(fallback());
+  }
+  function printPart(el) {
+    document.body.classList.add("print-one"); el.classList.add("print-target");
+    const clean = () => { document.body.classList.remove("print-one"); el.classList.remove("print-target"); window.removeEventListener("afterprint", clean); };
+    window.addEventListener("afterprint", clean);
+    window.print();
+    setTimeout(clean, 1000);
+  }
+  const toDiag = (line) => `<div class="tool-cta no-print"><span>${esc(line)}</span><a class="btn accent" href="#/diagnostic">Book a free AI diagnostic</a></div>`;
+
+  // ---------- the AI Transformation Map (ungated) ----------
+  const READY_Q = [
+    "We know which workflows eat the most hours each week",
+    "A named person owns AI work, with time set aside for it",
+    "Our key data sits in systems we can export from or connect to",
+    "Our main processes are written down and mostly followed",
+    "Staff already use AI tools like ChatGPT, Copilot or Claude at work",
+    "We have a policy on what data can go into AI tools",
+    "We can name one workflow where halving the time would really matter",
+    "A few people could spend 2 hours a week testing a new tool",
+    "There is budget for AI work this year",
+    "We measure the results of process changes (time, errors, cost)",
+  ];
+  const READY_SCALE = ["No", "Partly", "Mostly", "Yes"];
+  const READY_BANDS = [
+    [0, "Groundwork first", "Before building, write down one high-hours workflow and agree a data policy. A diagnostic will tell you which workflow to start with."],
+    [40, "Ready to pilot", "You have enough in place to ship one workflow in a few weeks. Pick the one with the most hours and the least risk, and measure it from day one."],
+    [70, "Ready to scale", "You can run several workflows at once. What holds you back now is engineering time, not readiness."],
+  ];
+  const INTERVIEW = [
+    "Walk me through a normal week. Where do the hours go?",
+    "Which task do you put off or dread, and why?",
+    "What do you copy from one system into another?",
+    "Where do mistakes happen, and what does one cost when it does?",
+    "What are you usually waiting on other people for?",
+    "Which decisions follow clear rules, and which need your judgement?",
+    "What have you tried with AI so far? What stuck and what didn't?",
+    "If this task took half the time, what would you do with the hours?",
+    "What would stop you trusting an automated version of this?",
+    "Who else should we talk to about this work?",
+  ];
+  const TRIAGE = [
+    ["Quick wins", "High impact, low effort. Start here.", ["Invoice data entry into the ERP", "Weekly KPI report from 4 tools", "Support ticket tagging and routing"], "q-win"],
+    ["Big bets", "High impact, high effort. Plan these next.", ["Support copilot over all your docs", "Quote-to-cash across CRM, billing and ERP"], "q-bet"],
+    ["Fill-ins", "Low impact, low effort. Do them when there's slack.", ["Meeting notes into the CRM", "First drafts of job descriptions"], "q-fill"],
+    ["Not yet", "Low impact, high effort. Park them.", ["Training a custom model", "Rebuilding a report nobody reads"], "q-park"],
+  ];
+  const ROADMAP = [
+    ["Days 1–30", "Pick and prove", ["Name one owner for AI work", "List your top 10 workflows with hours per week", "Choose one quick win from the triage grid", "Measure its time and error rate today", "Ship a working version to 2 or 3 users"]],
+    ["Days 31–60", "Ship and measure", ["Put it into daily use with a human check", "Track hours saved every week", "Write the runbook: what it does, who to call", "Pick the next 2 workflows from the grid"]],
+    ["Days 61–90", "Scale", ["Roll it out to the whole team", "Retire the old manual steps", "Compare running cost with hours saved", "Decide build or buy for next quarter"]],
+  ];
+  const roadmapText = () => "30/60/90 AI roadmap\nCompany: ________   Owner: ________   Start date: ________\n\n" + ROADMAP.map(([d, h, items]) => `${d}: ${h}\n` + items.map((x) => `[ ] ${x}`).join("\n") + "\nNotes: ________________________________").join("\n\n") + "\n\nFrom the AI Transformation Map, Forwardline";
+  const interviewText = () => "Stakeholder interview script (30 minutes)\nName: ________   Team: ________   Date: ________\n\n" + INTERVIEW.map((x, i) => `${i + 1}. ${x}\n   Notes:`).join("\n\n") + "\n\nFrom the AI Transformation Map, Forwardline";
+
+  function mapRoute() {
+    const tools = [["tool-survey", "Readiness score"], ["tool-script", "Interview script"], ["tool-calc", "Hours-lost calculator"], ["tool-triage", "Triage grid"], ["tool-roadmap", "30/60/90 roadmap"]];
+    return { title: "The AI Transformation Map", html: `
+    <section class="hero map-hero"><div class="wrap">
+      <div class="eyebrow">Free, no sign-up</div>
+      <h1 style="max-width:780px;margin:10px 0 12px">The AI Transformation Map</h1>
+      <p class="lede">Five tools we use with clients, free to use with your own team. Score your readiness, interview the people who do the work, put a price on the lost hours, pick what to build first, and plan 90 days.</p>
+      <nav class="toolnav" aria-label="Tools on this page">${tools.map(([id, l], i) => `<button type="button" class="pill" data-jump="${id}">${i + 1}. ${esc(l)}</button>`).join("")}</nav>
+    </div></section>
+    <div class="wrap page map">
+
+      <section class="card pad-lg tool" id="tool-survey" aria-labelledby="h-survey">
+        <div class="eyebrow">Tool 1</div><h2 id="h-survey">AI readiness score</h2><p class="muted">10 statements. Answer for your company as it is today, not as you'd like it to be.</p>
+        <form id="rdForm" novalidate class="stack" style="margin-top:16px">
+          ${READY_Q.map((q, i) => `<fieldset class="rq"><legend><span class="muted">${i + 1}.</span> ${esc(q)}</legend><div class="seg">${READY_SCALE.map((l, v) => `<label><input type="radio" name="r${i}" value="${v}"><span>${l}</span></label>`).join("")}</div></fieldset>`).join("")}
+          <div class="err" id="rdErr" role="alert"></div>
+          <div class="row"><button class="btn" type="submit">See my score</button></div>
+        </form>
+        <div id="rdOut" class="result" hidden></div>
+        ${toDiag("Want a second opinion on your score? We'll go through it on the call.")}
+      </section>
+
+      <section class="card pad-lg tool" id="tool-script" aria-labelledby="h-script">
+        <div class="row between"><div><div class="eyebrow">Tool 2</div><h2 id="h-script">Stakeholder interview script</h2></div>
+          <div class="row no-print"><button class="btn ghost sm" type="button" data-copy="script">Copy</button><button class="btn ghost sm" type="button" data-print="tool-script">Print</button></div></div>
+        <p class="muted">30 minutes with someone who does the work, not their manager. Ask for real examples, take notes, and don't pitch a solution.</p>
+        <ol class="script">${INTERVIEW.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+        ${toDiag("Rather we ran the interviews? It's part of the diagnostic.")}
+      </section>
+
+      <section class="card pad-lg tool" id="tool-calc" aria-labelledby="h-calc">
+        <div class="eyebrow">Tool 3</div><h2 id="h-calc">Hours-lost calculator</h2><p class="muted">What one repetitive workflow costs you each year.</p>
+        <form id="calcForm" class="grid g3" style="margin-top:16px" novalidate>
+          <label class="field">People doing it<input type="number" name="people" min="1" max="10000" step="1" value="5" inputmode="numeric"></label>
+          <label class="field">Hours each, per week<input type="number" name="hours" min="0" max="60" step="0.5" value="6" inputmode="decimal"></label>
+          <label class="field">Loaded cost per hour (USD)<span class="hint">Salary plus overheads</span><input type="number" name="rate" min="0" max="2000" step="1" value="55" inputmode="numeric"></label>
+        </form>
+        <div class="calc-out" id="calcOut" aria-live="polite"></div>
+        <p class="small muted">Assumes 46 working weeks a year. Most first workflows save 40–70% of the time spent on them.</p>
+        ${toDiag("We'll find the 3 workflows with the biggest number here.")}
+      </section>
+
+      <section class="card pad-lg tool" id="tool-triage" aria-labelledby="h-triage">
+        <div class="eyebrow">Tool 4</div><h2 id="h-triage">Triage grid: what to build first</h2>
+        <p class="muted">Impact is hours saved times people affected. Effort is how many systems it touches and how much judgement it needs. Start top left.</p>
+        <div class="triage" role="list">${TRIAGE.map(([h, d, ex, cls]) => `<div class="tq ${cls}" role="listitem"><b>${esc(h)}</b><span class="small">${esc(d)}</span><ul>${ex.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+        <div class="triage-axes small muted" aria-hidden="true"><span>← Low effort</span><span>High effort →</span></div>
+        ${toDiag("Not sure where yours land? We'll place them on the grid for you.")}
+      </section>
+
+      <section class="card pad-lg tool" id="tool-roadmap" aria-labelledby="h-roadmap">
+        <div class="row between"><div><div class="eyebrow">Tool 5</div><h2 id="h-roadmap">1-page 30/60/90 roadmap</h2></div>
+          <div class="row no-print"><button class="btn ghost sm" type="button" data-copy="roadmap">Copy</button><button class="btn ghost sm" type="button" data-print="tool-roadmap">Print</button></div></div>
+        <p class="muted">Fill it in with your owner. Keep it to one page.</p>
+        <p class="small" style="margin-top:12px">Company: ____________ &nbsp; Owner: ____________ &nbsp; Start date: ____________</p>
+        <div class="grid g3" style="margin-top:12px">${ROADMAP.map(([d, h, items]) => `<div class="rm"><div class="eyebrow">${esc(d)}</div><h3 style="margin:4px 0 8px">${esc(h)}</h3><ul class="boxes">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><div class="small muted" style="margin-top:8px">Notes: ____________</div></div>`).join("")}</div>
+        ${toDiag("Get your roadmap filled in for you, with a fixed price for step one.")}
+      </section>
+
+      <section class="nl-section no-print">${nlBlock("map")}</section>
+    </div>`,
+      after(m) {
+        $$("[data-jump]", m).forEach((b) => b.addEventListener("click", () => { const t = $("#" + b.dataset.jump); t.scrollIntoView({ behavior: "smooth", block: "start" }); const h = $("h2", t); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }));
+        $$("[data-copy]", m).forEach((b) => b.addEventListener("click", () => copyText(b.dataset.copy === "script" ? interviewText() : roadmapText())));
+        $$("[data-print]", m).forEach((b) => b.addEventListener("click", () => printPart($("#" + b.dataset.print))));
+        // readiness survey
+        const saved = ls.get("readiness", {});
+        Object.keys(saved).forEach((k) => { const el = $(`#rdForm input[name="${k}"][value="${saved[k]}"]`); if (el) el.checked = true; });
+        $("#rdForm").addEventListener("change", () => { const a = {}; $$("#rdForm input:checked").forEach((el) => { a[el.name] = el.value; }); ls.set("readiness", a); });
+        $("#rdForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const missing = READY_Q.map((_, i) => i).filter((i) => !$(`#rdForm input[name="r${i}"]:checked`));
+          if (missing.length) { $("#rdErr").textContent = `Answer all 10 (${missing.length} left). Next: question ${missing[0] + 1}.`; $(`#rdForm input[name="r${missing[0]}"]`).focus(); return; }
+          $("#rdErr").textContent = "";
+          const sum = READY_Q.reduce((n, _, i) => n + Number($(`#rdForm input[name="r${i}"]:checked`).value), 0);
+          const score = Math.round((sum / (READY_Q.length * 3)) * 100);
+          const band = READY_BANDS.filter((b) => score >= b[0]).pop();
+          const out = $("#rdOut");
+          out.innerHTML = `<div class="score" aria-label="Score ${score} out of 100"><b>${score}</b><span>/100</span></div><div><div class="eyebrow">Your verdict</div><h3 style="margin:4px 0">${esc(band[1])}</h3><p class="small">${esc(band[2])}</p><div class="meter" aria-hidden="true"><i style="width:${score}%"></i></div><p class="small muted">0–39 Groundwork first · 40–69 Ready to pilot · 70–100 Ready to scale</p></div>`;
+          out.hidden = false; out.setAttribute("tabindex", "-1"); out.focus();
+        });
+        // hours-lost calculator
+        const fmtN = (n) => Math.round(n).toLocaleString("en-US");
+        const calc = () => {
+          const f = $("#calcForm"), num = (n, max) => { const v = Number(f[n].value); return Number.isFinite(v) && v >= 0 ? Math.min(v, max) : 0; };
+          const people = num("people", 10000), hours = num("hours", 60), rate = num("rate", 2000);
+          const yHours = people * hours * 46, yCost = yHours * rate;
+          $("#calcOut").innerHTML = `<div><span class="small muted">Hours a year</span><b>${fmtN(yHours)}</b></div><div><span class="small muted">Cost a year</span><b>${money(Math.round(yCost))}</b></div><div><span class="small muted">If AI saves half</span><b>${money(Math.round(yCost / 2))}</b></div>`;
+        };
+        $("#calcForm").addEventListener("input", calc); $("#calcForm").addEventListener("submit", (e) => e.preventDefault()); calc();
+      } };
+  }
+
+  // ---------- "Should we automate this?" quiz ----------
+  const QUIZ = [
+    ["How often does this workflow run?", ["Many times a day", "Daily", "Weekly", "Monthly or less"]],
+    ["How many hours a week does it take across the team?", ["40 or more", "10 to 40", "2 to 10", "Under 2"]],
+    ["Are the steps the same each time?", ["Always the same", "Mostly, with a few exceptions", "They vary a lot", "Everyone does it differently"]],
+    ["Is the process written down?", ["Yes, and it's current", "Partly", "Yes, but it's out of date", "No"]],
+    ["Does it follow rules or need judgement?", ["Clear rules", "Mostly rules", "Mostly judgement", "Pure judgement"]],
+    ["Does it need empathy or negotiation with a person?", ["No", "Sometimes", "Often", "That's the whole job"]],
+    ["Where does the input come from?", ["Structured data in our systems", "Emails and documents", "A mix of both", "Phone calls or people's heads"]],
+    ["Can you get data in and out of the systems involved?", ["Yes, they have APIs or exports", "Some of them", "Only by copying from screens", "It's on paper"]],
+    ["What does a mistake cost?", ["Little, easy to fix", "Some rework", "Money or an unhappy customer", "Legal, safety or a big loss"]],
+    ["Who would own it once it's live?", ["A named person, ready now", "Someone, part time", "We'd have to find someone", "No one"]],
+  ];
+  const VERDICTS = {
+    automate: ["Automate now", "High volume, clear rules and data you can reach. This is a strong first workflow.", ["Write down the happy path and the 3 most common exceptions, then build for those first.", "Keep a human approval step for the first 2 weeks and track every correction.", "Measure hours and error rate before you switch it on, so the saving is provable."]],
+    assist: ["Assist with AI", "Worth doing, but keep a person in the loop: AI drafts, a human decides.", ["Start with a draft-and-approve flow: AI prepares the work, your team signs it off.", "Pick the slowest step (research, first drafts, data lookup) and speed up only that.", "Review the edits people make each week; when they stop editing, automate more."]],
+    fix: ["Fix the process first", "Automating it now would make an unclear process fail faster.", ["Get the people who do it to agree one way of doing it, and write it on one page.", "Name an owner who can say what 'done' looks like and handle exceptions.", "Run it the new way for 2–4 weeks, then retake this quiz."]],
+    leave: ["Leave it to humans", "This work is mostly judgement and relationships. That's where your people add the most.", ["Use AI around the edges instead: meeting notes, research before calls, follow-up drafts.", "Move the hours you save elsewhere into this work, rather than automating it.", "Look for a higher-volume, rule-based workflow to automate first."]],
+  };
+  function quizVerdict(ans) {
+    const s = ans.map((i) => 3 - i), sum = (a, b) => s[a] + s[b];
+    const volume = sum(0, 1), process = sum(2, 3), human = sum(4, 5), data = sum(6, 7), risk = s[8], owner = s[9];
+    if (human <= 1) return "leave";
+    if (process <= 2 || owner === 0) return "fix";
+    if (volume >= 3 && data >= 4 && risk >= 2 && human >= 4) return "automate";
+    return "assist";
+  }
+  const checklistMd = (ans, key) => {
+    const v = VERDICTS[key];
+    return `# Should we automate this? Your checklist\n\n**Verdict: ${v[0]}**\n\n${v[1]}\n\n## What to do next\n\n${v[2].map((x) => "- " + x).join("\n")}\n\n## Your answers\n\n${QUIZ.map(([q, o], i) => `${i + 1}. ${q} **${o[ans[i]]}**`).join("\n")}\n\n## Before you build: checklist\n\n- [ ] One named owner, with time set aside\n- [ ] Today's time and error rate measured\n- [ ] Happy path and top 3 exceptions written down\n- [ ] Access to every system the workflow touches (API, export or login)\n- [ ] A human check for the first 2 weeks\n- [ ] Data policy: what can and can't go to an AI model\n- [ ] A weekly review of hours saved and corrections made\n- [ ] A rollback plan if it misbehaves\n\n---\nForwardline · Free AI Diagnostic: a 30-minute call and a 1-page roadmap within 48 hours.\n`;
+  };
+
+  function automateQuiz() {
+    const Q = ls.get("quiz", {});
+    return { title: "Should we automate this?", html: `
+    <div class="wrap page" style="max-width:820px">
+      <div class="eyebrow">Free tool · 2 minutes</div><h1 style="font-size:36px;margin:8px 0">Should we automate this?</h1>
+      <p class="lede">Think of one workflow, like invoice entry, a weekly report or answering the same support question. Answer 10 questions and get a clear verdict.</p>
+      <form id="qzForm" class="stack" style="margin-top:24px" novalidate>
+        ${QUIZ.map(([q, opts], i) => `<fieldset class="card qz"><legend><span class="muted">${i + 1} of ${QUIZ.length}.</span> ${esc(q)}</legend><div class="grid g2">${opts.map((o, j) => `<label class="choice"><input type="radio" name="q${i}" value="${j}" ${Q["q" + i] === String(j) ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div></fieldset>`).join("")}
+        <div class="err" id="qzErr" role="alert"></div>
+        <button class="btn" type="submit">See my verdict</button>
+      </form>
+      <section id="qzOut" hidden></section>
+    </div>`,
+      after() {
+        const f = $("#qzForm"), out = $("#qzOut");
+        f.addEventListener("change", () => { const a = {}; $$("#qzForm input:checked").forEach((el) => { a[el.name] = el.value; }); ls.set("quiz", a); });
+        const show = (ans) => {
+          const key = quizVerdict(ans), v = VERDICTS[key], unlocked = ls.get("quizEmail", "");
+          out.innerHTML = `<div class="card pad-lg verdict v-${key}" tabindex="-1" id="qzVerdict"><div class="eyebrow">Your verdict</div><h2 style="margin:6px 0">${esc(v[0])}</h2><p>${esc(v[1])}</p>
+            <div id="qzMore">${unlocked ? "" : `<div class="gate"><h3 style="margin:0 0 4px">Get the full write-up and checklist</h3><p class="small muted">3 next steps for this verdict and a pre-build checklist you can download. Enter your work email.</p>
+              <form id="qzGate" class="nl-row" novalidate><label class="sr" for="qzEmail">Work email</label><input id="qzEmail" type="email" name="email" autocomplete="email" placeholder="you@company.com"><button class="btn" type="submit">Unlock</button>${HP}</form><div class="err" id="qzGateErr" role="alert"></div></div>`}</div>
+            <div class="row" style="margin-top:16px"><a class="btn accent" href="#/diagnostic">Book a free AI diagnostic</a><button class="btn plain" type="button" id="qzAgain">Start over</button></div></div>`;
+          const unlock = () => {
+            const md = checklistMd(ans, key), url = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
+            $("#qzMore").innerHTML = `<h3 style="margin:16px 0 6px">What to do next</h3><ul class="ticks">${v[2].map((x) => `<li>${esc(x)}</li>`).join("")}</ul><a class="btn ghost" id="qzDl" href="${url}" download="should-we-automate-checklist.md">Download the checklist (.md)</a>`;
+          };
+          if (unlocked) unlock();
+          else $("#qzGate").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = $("#qzEmail").value.trim(), err = $("#qzGateErr");
+            $("#qzEmail").removeAttribute("aria-invalid");
+            const bad = !EMAIL_RE.test(email) ? "Enter a valid email address." : FREE_MAIL.test(email) ? "Use your work email, not a personal one." : "";
+            if (bad) { err.textContent = bad; $("#qzEmail").setAttribute("aria-invalid", "true"); $("#qzEmail").focus(); return; }
+            err.textContent = "";
+            const r = await sendLead(e.target, { email, interest: "quiz", verdict: key, answers: ans.map((a, i) => QUIZ[i][1][a]) }, "quizLeads");
+            if (r !== "spam") ls.set("quizEmail", email);
+            unlock(); toast(r === "saved" ? "Unlocked. Saved in this browser (form not connected)." : "Unlocked.");
+          });
+          $("#qzAgain").addEventListener("click", () => { ls.set("quiz", {}); f.reset(); out.hidden = true; f.hidden = false; window.scrollTo(0, 0); $("#qzForm input").focus(); });
+          f.hidden = true; out.hidden = false; $("#qzVerdict").focus(); window.scrollTo(0, 0);
+        };
+        f.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const missing = QUIZ.map((_, i) => i).filter((i) => !$(`#qzForm input[name="q${i}"]:checked`));
+          if (missing.length) { $("#qzErr").textContent = `Answer all ${QUIZ.length} questions (${missing.length} left). Next: question ${missing[0] + 1}.`; $(`#qzForm input[name="q${missing[0]}"]`).focus(); return; }
+          $("#qzErr").textContent = "";
+          show(QUIZ.map((_, i) => Number($(`#qzForm input[name="q${i}"]:checked`).value)));
         });
       } };
   }
@@ -1042,6 +1315,19 @@
     if (b.dataset.action === "reset") { ls.clear(); toast("Demo data reset."); go("#/"); render(); }
     if (b.dataset.action === "menu") { const n = $(".mainnav"); n.classList.toggle("open"); b.setAttribute("aria-expanded", String(n.classList.contains("open"))); }
   });
+  document.addEventListener("submit", async (e) => {
+    const f = e.target.closest("form[data-nl]");
+    if (!f) return;
+    e.preventDefault();
+    const input = f.elements.email, msg = $(".nl-msg", f), email = input.value.trim();
+    input.removeAttribute("aria-invalid");
+    if (!EMAIL_RE.test(email)) { msg.textContent = "Enter a valid email address."; msg.classList.add("bad"); input.setAttribute("aria-invalid", "true"); input.focus(); return; }
+    msg.classList.remove("bad"); $("button", f).disabled = true;
+    const r = await sendLead(f, { email, interest: "newsletter", placement: f.dataset.nl }, "newsletter");
+    $(".nl-row", f).hidden = true;
+    msg.textContent = r === "saved" ? "Saved in this browser. The form isn't connected yet, so you're not subscribed for real." : "You're in. The first Forward Brief arrives next week.";
+  });
+  $("#footNl").innerHTML = nlBlock("footer");
   const searchDrop = $("#searchDrop"), searchBtn = $("#searchToggle");
   const setSearch = (open) => { searchDrop.hidden = !open; searchBtn.setAttribute("aria-expanded", String(open)); if (open) $("#topQ").focus(); };
   searchBtn.addEventListener("click", () => setSearch(searchDrop.hidden));
